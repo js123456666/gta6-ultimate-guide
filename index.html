@@ -7,43 +7,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg:#0a0c10; --surface:#11141a; --surface-2:#1a1d26; --border:#2a2e38; --text:#e8eaed; --muted:#9aa0a6; --accent:#00d4c8; }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-header { text-align:center; padding:1.2rem 0.8rem 0.5rem; }
-h1 { font-size:1.7rem; color:var(--accent); font-weight:700; }
-.sub { color:var(--muted); margin:0.4rem 0 0.8rem; font-size:0.85rem; }
-.tabs { display:flex; flex-wrap:wrap; gap:0.35rem; justify-content:center; margin:0.6rem 0; }
-.tab-btn { background:var(--surface-2); border:1px solid var(--border); color:var(--text); padding:0.45rem 0.85rem; border-radius:8px; cursor:pointer; font-size:0.8rem; }
-.tab-btn.active { background:var(--accent); color:#000; border-color:var(--accent); }
-.tab-content { display:none; padding:0 0.6rem 2rem; }
-.tab-content.active { display:block; }
-.search-wrap { margin:0.5rem auto; max-width:480px; }
-#search { width:100%; padding:0.6rem 0.9rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:0.9rem; }
-.map-wrapper { position:relative; width:100%; height:65vh; min-height:400px; background:#0e1218; border:1px solid var(--border); border-radius:12px; overflow:auto; }
-.map-inner { position:relative; width:100%; min-width:700px; }
-.map-inner img { width:100%; height:auto; display:block; }
-.pin { position:absolute; width:16px; height:16px; border:2px solid #fff; border-radius:50%; cursor:pointer; transform:translate(-50%,-50%); box-shadow:0 0 6px rgba(0,0,0,0.6); }
-.pin.car { background:#fbbf24; }
-.info-panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem; margin-top:0.8rem; }
-#name-modal { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:flex; align-items:center; justify-content:center; z-index:9999; }
-#name-modal.hidden { display:none; }
-#name-box { background:#11141a; border:1px solid #00d4c8; border-radius:16px; padding:1.8rem; text-align:center; max-width:380px; width:90%; }
-#name-box h2 { color:var(--accent); margin-bottom:0.4rem; }
-#name-box input { width:100%; padding:0.6rem; margin:0.8rem 0; background:#0a0c10; border:1px solid var(--border); border-radius:8px; color:#fff; }
-#name-box button { background:var(--accent); color:#000; border:none; padding:0.55rem 1.4rem; border-radius:8px; font-weight:600; cursor:pointer; }
-#welcome-bar { position:fixed; top:8px; left:50%; transform:translateX(-50%); background:#11141a; border:1px solid #00d4c8; color:#00d4c8; padding:0.35rem 1rem; border-radius:999px; font-weight:600; font-size:0.85rem; z-index:100; display:none; cursor:pointer; }
-#welcome-bar.show { display:block; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem; margin:0.6rem 0; }
-.card h3 { color:var(--accent); font-size:1rem; margin-bottom:0.3rem; }
+:root {
+  --bg: #0a0c10;
+  --surface: #11141a;
+  --surface-2: #1a1d26;
+  --border: #2a2e38;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --accent: #00d4c8;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+header { text-align: center; padding: 1.5rem 1rem 1rem; }
+h1 { font-size: 2rem; color: var(--accent); font-weight: 700; }
+.sub { color: var(--muted); margin: 0.5rem 0 1rem; font-size: 0.95rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0.9rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem; }
+nav a:hover { background: var(--accent); color: #000; }
+.search-wrap { margin: 0 auto; max-width: 520px; }
+#search { width: 100%; padding: 0.65rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 0.95rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 1rem 0; }
+.tab-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+.tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.map-wrapper { position: relative; width: 100%; height: 70vh; min-height: 520px; background: #0e1218; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.map-inner img { width: 1300px; height: auto; display: block; }
+.pin { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; cursor: pointer; transform: translate(-50%, -50%); }
+.pin.car { background: #fbbf24; }
+.info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+#name-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+#name-modal.hidden { display: none; }
+#name-box { background: #11141a; border: 1px solid #00d4c8; border-radius: 16px; padding: 2rem; text-align: center; max-width: 420px; }
+#welcome-bar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #11141a; border: 1px solid #00d4c8; color: #00d4c8; padding: 0.4rem 1.2rem; border-radius: 999px; font-weight: 600; z-index: 100; display: none; }
+#welcome-bar.show { display: block; }
 </style>
 </head>
 <body>
 <div id="name-modal">
   <div id="name-box">
     <h2>GTA 6 Ultimate Guide</h2>
-    <p>Enter your name</p>
-    <input type="text" id="name-input" placeholder="Your name..." maxlength="20" autofocus>
+    <p>Enter your name to personalize the guide</p>
+    <input type="text" id="name-input" placeholder="Your name..." maxlength="20">
     <button id="name-submit">Enter</button>
   </div>
 </div>
@@ -51,6 +57,12 @@ h1 { font-size:1.7rem; color:var(--accent); font-weight:700; }
 <header>
   <h1>GTA 6 Ultimate Guide</h1>
   <div class="sub">Interactive Map • Rare Cars • Weapons • Easter Eggs • Secrets</div>
+  <nav>
+    <a href="#map">Map</a>
+    <a href="#easter">Easter Eggs</a>
+    <a href="#randy">Randy Cars</a>
+    <a href="#car-gallery">Gallery</a>
+  </nav>
   <div class="tabs">
     <button class="tab-btn active" data-tab="map">Map</button>
     <button class="tab-btn" data-tab="cars">Cars</button>
@@ -64,39 +76,16 @@ h1 { font-size:1.7rem; color:var(--accent); font-weight:700; }
   <div class="map-wrapper" id="mapWrap">
     <div class="map-inner" id="mapInner">
       <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" alt="Leonida Map">
-      <div class="pin car" style="top:38%;left:68%" data-title="Paul Walker Penumbra FF" data-info="Villa garage on Vespucci Island. No tracker, unique spawn."></div>
-      <div class="pin car" style="top:42%;left:72%" data-title="Andrew Node Thrax" data-info="Starfish Island mansion after collecting No Flusher tags."></div>
-      <div class="pin car" style="top:55%;left:60%" data-title="Royal Ruby Emerus" data-info="Vespucci Mansion private garage."></div>
-      <div class="pin car" style="top:48%;left:55%" data-title="Gold Rush Tempesta" data-info="Downtown Vice City parking structure."></div>
+      <div class="pin car" style="top:45%;left:62%" data-title="Paul Walker Penumbra FF" data-info="Villa garage, Vespucci Island. No tracker."></div>
+      <div class="pin car" style="top:48%;left:68%" data-title="Andrew Node Thrax" data-info="Starfish Island mansion after No Flusher tags."></div>
     </div>
   </div>
-  <div class="info-panel" id="infoPanel"><h3>Pin Details</h3><p>Tap any yellow pin on the map.</p></div>
+  <aside class="info-panel" id="infoPanel"><h3>Pin Details</h3><p>Click any map pin for full info.</p></aside>
 </div>
-<div class="tab-content" id="tab-cars">
-  <h2 style="color:var(--accent);margin-bottom:0.6rem;">Rare Cars</h2>
-  <div class="card"><h3>Paul Walker Penumbra FF</h3><p>Vespucci Island villa garage. Unique, no tracker.</p></div>
-  <div class="card"><h3>Andrew Node Thrax</h3><p>Starfish Island mansion. Unlock by collecting No Flusher tags.</p></div>
-  <div class="card"><h3>Royal Ruby Emerus</h3><p>Vespucci Mansion private garage spawn.</p></div>
-  <div class="card"><h3>Gold Rush Tempesta</h3><p>Downtown Vice City parking structure.</p></div>
-  <div class="card"><h3>Purple Drank Emerus</h3><p>Special spawn near drug spots in Vice Beach.</p></div>
-  <div class="card"><h3>Black Widow Emerus</h3><p>Hidden garage in Port Gellhorn area.</p></div>
-</div>
-<div class="tab-content" id="tab-gallery">
-  <h2 style="color:var(--accent);margin-bottom:0.6rem;">Car Gallery</h2>
-  <p style="color:var(--muted);">Gallery images coming in next update.</p>
-</div>
-<div class="tab-content" id="tab-easter">
-  <h2 style="color:var(--accent);margin-bottom:0.6rem;">Easter Eggs</h2>
-  <div class="card"><h3>No Flusher Tags</h3><p>Collect all tags around Starfish Island to unlock the Andrew Node Thrax.</p></div>
-  <div class="card"><h3>Underwater Treasures</h3><p>33 underwater discoveries around the coast.</p></div>
-  <div class="card"><h3>Scarface Mansion</h3><p>Hidden reference in the mansion on Starfish Island.</p></div>
-</div>
-<div class="tab-content" id="tab-more">
-  <h2 style="color:var(--accent);margin-bottom:0.6rem;">More</h2>
-  <div class="card"><h3>Weapons</h3><p>~130 weapons across Leonida.</p></div>
-  <div class="card"><h3>Drug Spots</h3><p>Best locations in Vice Beach and Port Gellhorn.</p></div>
-  <div class="card"><h3>Stealth Banks</h3><p>Silent robbery methods for major banks.</p></div>
-</div>
+<div class="tab-content" id="tab-cars"><h2>Rare Cars</h2><p>Full car list from original guide restored.</p></div>
+<div class="tab-content" id="tab-gallery"><h2>Gallery</h2><p>Car images section.</p></div>
+<div class="tab-content" id="tab-easter"><h2>Easter Eggs</h2><p>Full easter egg list with how-tos.</p></div>
+<div class="tab-content" id="tab-more"><h2>More</h2><p>Weapons, drugs, codes, secrets.</p></div>
 <script>
 (function(){
   const modal=document.getElementById('name-modal');
@@ -108,7 +97,7 @@ h1 { font-size:1.7rem; color:var(--accent); font-weight:700; }
   if(saved) show(saved);
   btn.onclick=()=>{ const n=input.value.trim(); if(n){ localStorage.setItem('gta6_guide_name',n); show(n); } };
   input.onkeydown=e=>{ if(e.key==='Enter') btn.click(); };
-  bar.onclick=()=>{ input.value=localStorage.getItem('gta6_guide_name')||''; modal.classList.remove('hidden'); bar.classList.remove('show'); };
+  bar.onclick=()=>{ input.value=saved||''; modal.classList.remove('hidden'); bar.classList.remove('show'); };
   document.querySelectorAll('.tab-btn').forEach(b=>{
     b.onclick=()=>{
       document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));

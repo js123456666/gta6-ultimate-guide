@@ -4,112 +4,1526 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GTA 6 Ultimate Guide | Interactive Map, Cars, Weapons & Secrets</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --bg: #0a0c10;
-  --surface: #11141a;
-  --surface-2: #1a1d26;
-  --border: #2a2e38;
+  --bg: #0b0d12;
+  --surface: #141820;
+  --surface-2: #1a1f2a;
+  --accent: #00c9b7;
+  --accent-2: #ff4d6d;
   --text: #e8eaed;
-  --muted: #9aa0a6;
-  --accent: #00d4c8;
+  --muted: #8b93a7;
+  --border: #252b38;
   --shadow: 0 4px 24px rgba(0,0,0,0.4);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-header { text-align: center; padding: 1.5rem 1rem 1rem; }
-h1 { font-size: 2rem; color: var(--accent); font-weight: 700; }
-.sub { color: var(--muted); margin: 0.5rem 0 1rem; font-size: 0.95rem; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0.9rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem; }
-nav a:hover { background: var(--accent); color: #000; }
-.search-wrap { margin: 0 auto; max-width: 520px; }
-#search { width: 100%; padding: 0.65rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 0.95rem; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 1rem 0; }
-.tab-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
-.tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+header {
+  background: var(--surface);
+  padding: 1.25rem 1.5rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  box-shadow: var(--shadow);
+}
+header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+.sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+nav a:hover {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+.search-wrap {
+  margin: 0 auto;
+  max-width: 520px;
+}
+#search {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+#search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,201,183,0.15);
+}
+main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.5rem;
+}
+@media (max-width: 1100px) {
+  main { grid-template-columns: 1fr; }
+  .info-panel { order: -1; position: static; max-height: none; }
+}
+.info-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+.info-panel h3 {
+  color: var(--accent);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.info-panel .placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 520px;
+  background: #0e1218;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: grab;
+  box-shadow: var(--shadow);
+}
+.map-wrapper:active { cursor: grabbing; }
+.map-inner { position: absolute; transform-origin: 0 0; }
+.map-inner img { width: 1300px; height: auto; display: block; pointer-events: none; user-select: none; }
+.pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.4), 0 0 12px currentColor;
+  z-index: 10;
+  transition: transform 0.15s ease;
+}
+.pin.car { background: #fbbf24; }
+.pin.weapon { background: #f43f5e; }
+.pin.drug { background: #34d399; }
+.pin.egg { background: #a78bfa; }
+.pin.bank { background: #22d3ee; }
+.pin:hover {
+  z-index: 30;
+  transform: translate(-50%, -50%) scale(1.6);
+}
+.pin-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.pin:hover .pin-tooltip { display: block; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  justify-content: center;
+}
+.controls button {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.controls button:hover { border-color: var(--accent); }
+.controls button.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+section {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 90px;
+  grid-column: 1 / -1;
+}
+h2 {
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+details:hover { border-color: #3a4255; }
+details summary {
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--surface-2);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+details[open] summary::after { content: '–'; }
+details summary:hover { background: #1e2433; }
+details > div, details > p, details > ul, details > ol {
+  padding: 0.9rem 1.1rem 1rem;
+  color: var(--text);
+}
+details a { color: var(--accent); text-decoration: none; }
+details a:hover { text-decoration: underline; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+}
+th, td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 600;
+}
+tr:last-child td { border-bottom: none; }
+footer {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}
+ol, ul { padding-left: 1.4rem; margin: 0.5rem 0; }
+li { margin: 0.3rem 0; }
+p { margin: 0.5rem 0; }
+
+/* Usability improvements */
+.quick-start {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+  grid-column: 1 / -1;
+}
+.quick-start h2 { margin-bottom: 0.75rem; }
+.quick-start ul { columns: 1; }
+@media (min-width: 700px) { .quick-start ul { columns: 2; } }
+.quick-start li { margin: 0.4rem 0; break-inside: avoid; }
+.zoom-btns {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.zoom-btns button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 8px;
+}
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 400;
+  display: none;
+  font-weight: 700;
+}
+.back-to-top:hover { transform: scale(1.05); }
+.info-panel .close-panel {
+  float: right;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+@media (max-width: 700px) {
+  table, thead, tbody, th, td, tr { display: block; }
+  th { position: absolute; top: -9999px; left: -9999px; }
+  tr { border: 1px solid var(--border); margin-bottom: 0.75rem; border-radius: 8px; padding: 0.5rem; }
+  td { border: none; position: relative; padding-left: 40%; }
+  td:before { content: attr(data-label); position: absolute; left: 0.5rem; font-weight: 600; color: var(--accent); }
+}
+
+@media (max-width: 700px) {
+  header { padding: 1rem 0.75rem 0.75rem; }
+  h1 { font-size: 1.6rem; }
+  .subtitle { font-size: 0.8rem; margin-bottom: 0.6rem; }
+  nav { gap: 0.35rem; }
+  nav a { padding: 0.35rem 0.65rem; font-size: 0.72rem; }
+  main { padding: 1rem 0.75rem; }
+  .map-wrapper { height: 55vh; }
+  .info-panel { max-height: none; margin-bottom: 1rem; }
+  /* Hide Netlify badge on mobile so it doesn't cover content */
+  [data-netlify-identity-widget], .netlify-identity-widget, a[href*="netlify.com"] { display: none !important; }
+}
+
+
+/* Name welcome modal & floating bar */
+#name-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+}
+#name-modal.hidden { display: none; }
+#name-box {
+  background: #11141a;
+  border: 1px solid #00d4c8;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,212,200,0.15);
+}
+#name-box h2 { margin: 0 0 0.5rem; color: #00d4c8; font-size: 1.6rem; }
+#name-box p { color: #aaa; margin: 0 0 1.25rem; font-size: 0.95rem; }
+#name-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #0a0c10;
+  border: 1px solid #333;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-family: inherit;
+}
+#name-input:focus { outline: none; border-color: #00d4c8; }
+#name-submit {
+  background: #00d4c8;
+  color: #000;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 100%;
+}
+#name-submit:hover { filter: brightness(1.1); }
+#welcome-bar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #0a0c10, #11141a);
+  border: 1px solid #00d4c8;
+  color: #00d4c8;
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,212,200,0.25);
+  display: none;
+  letter-spacing: 0.3px;
+}
+#welcome-bar.show { display: block; }
+@media (max-width: 700px) {
+  #welcome-bar { font-size: 0.75rem; padding: 0.35rem 0.9rem; top: 8px; }
+}
+
+
+.gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #1a1d26;
+  display: block;
+}
+.gallery figure {
+  background: #14171f;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #222;
+}
+
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin: 1rem 0;
+  padding: 0 0.5rem;
+}
+.tab-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+.tab-btn:hover { border-color: var(--accent); }
 .tab-content { display: none; }
 .tab-content.active { display: block; }
-.map-wrapper { position: relative; width: 100%; height: 70vh; min-height: 520px; background: #0e1218; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.map-inner img { width: 1300px; height: auto; display: block; }
-.pin { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; cursor: pointer; transform: translate(-50%, -50%); }
-.pin.car { background: #fbbf24; }
-.info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-#name-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 9999; }
-#name-modal.hidden { display: none; }
-#name-box { background: #11141a; border: 1px solid #00d4c8; border-radius: 16px; padding: 2rem; text-align: center; max-width: 420px; }
-#welcome-bar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #11141a; border: 1px solid #00d4c8; color: #00d4c8; padding: 0.4rem 1.2rem; border-radius: 999px; font-weight: 600; z-index: 100; display: none; }
-#welcome-bar.show { display: block; }
+@media (max-width: 700px) {
+  .tab-btn { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+}
+
 </style>
 </head>
 <body>
+
 <div id="name-modal">
   <div id="name-box">
     <h2>GTA 6 Ultimate Guide</h2>
     <p>Enter your name to personalize the guide</p>
-    <input type="text" id="name-input" placeholder="Your name..." maxlength="20">
+    <input type="text" id="name-input" placeholder="Your name..." maxlength="20" autofocus>
     <button id="name-submit">Enter</button>
   </div>
 </div>
 <div id="welcome-bar"></div>
+
 <header>
   <h1>GTA 6 Ultimate Guide</h1>
-  <div class="sub">Interactive Map • Rare Cars • Weapons • Easter Eggs • Secrets</div>
+  <div class="sub">Interactive Map • Rare Cars • Weapons • Easter Eggs • Drug Spots • Secrets</div>
   <nav>
     <a href="#map">Map</a>
     <a href="#easter">Easter Eggs</a>
     <a href="#randy">Randy Cars</a>
-    <a href="#car-gallery">Gallery</a>
+    <a href="#car-gallery">Car Gallery</a>
+    <a href="#rare-cars">Rare Cars</a>
+    <a href="#weapons">Weapons</a>
+    <a href="#drugs">Drug Spots</a>
+    <a href="#cool">Cool Locations</a>
+    <a href="#cheats">Cheats</a>
+    <a href="#codes">Codes</a>
+    <a href="#special-vehicles">Vehicles</a>
+    <a href="#100percent">100%</a>
   </nav>
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="map">Map</button>
-    <button class="tab-btn" data-tab="cars">Cars</button>
-    <button class="tab-btn" data-tab="gallery">Gallery</button>
-    <button class="tab-btn" data-tab="easter">Easter Eggs</button>
-    <button class="tab-btn" data-tab="more">More</button>
-  </div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="map">Map</button>
+  <button class="tab-btn" data-tab="cars">Cars</button>
+  <button class="tab-btn" data-tab="gallery">Gallery</button>
+  <button class="tab-btn" data-tab="easter">Easter Eggs</button>
+  <button class="tab-btn" data-tab="weapons">Weapons</button>
+  <button class="tab-btn" data-tab="more">More</button>
+</div>
+
   <div class="search-wrap"><input id="search" placeholder="Search anything..."></div>
 </header>
-<div class="tab-content active" id="tab-map">
+
+<section class="quick-start">
+  <h2>How to Use This Guide</h2>
+  <ul>
+    <li><strong>Map:</strong> Scroll/pinch to zoom, drag to pan. Click pins for details. Use the filter buttons (Cars / Weapons / etc.).</li>
+    <li><strong>Search:</strong> Type any car, weapon, location, or secret name in the box at the top — matching items highlight.</li>
+    <li><strong>Sections:</strong> Jump via the nav links. Most content is in expandable cards (click the +).</li>
+    <li><strong>Rare cars:</strong> Big table under Rare Cars. Scan with WAiNK in-game before stealing. No-tracker = best to keep early.</li>
+    <li><strong>Pins are approximate</strong> — use them as a starting point and cross-check with in-game community maps if needed.</li>
+  </ul>
+</section>
+<main>
+<div class="tab-content active" id="tab-map"><div class="map-col" id="map">
+  <div class="controls">
+    <button class="active" data-f="all">All</button>
+    <button data-f="car">Cars</button>
+    <button data-f="weapon">Weapons</button>
+    <button data-f="drug">Drugs</button>
+    <button data-f="egg">Eggs</button>
+    <button data-f="bank">Banks</button>
+    <button id="resetBtn">Reset View</button>
+  
+    <div class="zoom-btns">
+      <button id="zoomIn" title="Zoom in">+</button>
+      <button id="zoomOut" title="Zoom out">−</button>
+    </div>
+</div>
   <div class="map-wrapper" id="mapWrap">
     <div class="map-inner" id="mapInner">
       <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" alt="Leonida Map">
-      <div class="pin car" style="top:45%;left:62%" data-title="Paul Walker Penumbra FF" data-info="Villa garage, Vespucci Island. No tracker."></div>
-      <div class="pin car" style="top:48%;left:68%" data-title="Andrew Node Thrax" data-info="Starfish Island mansion after No Flusher tags."></div>
-    </div>
-  </div>
-  <aside class="info-panel" id="infoPanel"><h3>Pin Details</h3><p>Click any map pin for full info.</p></aside>
+      <div class="pin car" style="top:45%;left:62%" data-type="car" data-title="Paul Walker Penumbra FF" data-info="Villa garage middle of Vespucci Island. Side door, disable alarm, open garage. No tracker. Register ~$6750."><div class="pin-tooltip">Paul Walker</div></div>
+      <div class="pin car" style="top:48%;left:68%" data-type="car" data-title="Andrew Node Thrax" data-info="Starfish Island mansion. Scan 10 No Flusher tags, code 8554013. No tracker. Best keepable speed."><div class="pin-tooltip">Node Thrax</div></div>
+      <div class="pin car" style="top:42%;left:55%" data-type="car" data-title="Pink Growler" data-info="La Perle garage code 92665. Chapter 3."><div class="pin-tooltip">Pink Growler</div></div>
+      <div class="pin car" style="top:47%;left:65%" data-type="car" data-title="Royal Ruby Emerus" data-info="Open garage at Vespucci Mansion entrance. Guards nearby. No tracker. Register ~$29,900."><div class="pin-tooltip">Ruby Emerus</div></div>
+      <div class="pin car" style="top:52%;left:70%" data-type="car" data-title="Purple Drank Emerus" data-info="Shipping container at Chatfield Storage, Waxman Island. Clear the op. No tracker."><div class="pin-tooltip">Purple Emerus</div></div>
+      <div class="pin car" style="top:40%;left:50%" data-type="car" data-title="Gold Rush Tempesta" data-info="Crimson Palms upper parking deck, Washington Beach. Key Cloner + advanced tracker."><div class="pin-tooltip">Gold Tempesta</div></div>
+      <div class="pin car" style="top:55%;left:60%" data-type="car" data-title="Charred Toros" data-info="Front yard of La Perle Trap House (San4San op). No tracker. Register ~$8,950."><div class="pin-tooltip">Charred Toros</div></div>
+      <div class="pin car" style="top:35%;left:45%" data-type="car" data-title="Devil’s Rope Gauntlet" data-info="Hog Stars garage compound, Ambrosia. Fastest muscle (8.3). Unlocked."><div class="pin-tooltip">Devil Gauntlet</div></div>
+      <div class="pin car" style="top:60%;left:40%" data-type="car" data-title="Firebug Dominator" data-info="La Cascara Motel operation, west Port Gellhorn."><div class="pin-tooltip">Firebug</div></div>
+      
+      <div class="pin car" style="top:38%;left:72%" data-type="car" data-title="Seaspray Emerus" data-info="Locked garage, north-west Capri. Key Cloner required. Speed 8.9."><div class="pin-tooltip">Seaspray Emerus</div></div>
+      <div class="pin car" style="top:36%;left:48%" data-type="car" data-title="Dragon Gate Furia" data-info="Valet drop-off at Y Hotel, Washington Beach. Chapter 4 random encounter."><div class="pin-tooltip">Dragon Gate</div></div>
+      <div class="pin car" style="top:50%;left:66%" data-type="car" data-title="Tsunami Zorrusso" data-info="Mansion garage, south-east Peacock Estates. Key Cloner + advanced tracker. High value."><div class="pin-tooltip">Tsunami Zorrusso</div></div>
+      <div class="pin car" style="top:46%;left:70%" data-type="car" data-title="Class Act Comet" data-info="Driveway / back yard of southwest Starfish Island mansion. Key Cloner."><div class="pin-tooltip">Class Act Comet</div></div>
+      <div class="pin car" style="top:32%;left:42%" data-type="car" data-title="Gold Rope Infernus" data-info="Open garage, north Ambrosia. Advanced tracker. Fast Pegassi."><div class="pin-tooltip">Gold Rope</div></div>
+      <div class="pin car" style="top:49%;left:58%" data-type="car" data-title="Lustrous Toros" data-info="Garage of gated house, southern Casanova Island. Key Cloner. Gold SUV."><div class="pin-tooltip">Lustrous Toros</div></div>
+      <div class="pin car" style="top:62%;left:35%" data-type="car" data-title="Status RSX" data-info="Gellhorn International Raceway area. Key Cloner. Stock Car standout."><div class="pin-tooltip">Status RSX</div></div>
+      <div class="pin car" style="top:51%;left:69%" data-type="car" data-title="Big Cat Furia" data-info="Mansion driveway / garage, north-east Starfish Island. Key Cloner."><div class="pin-tooltip">Big Cat Furia</div></div>
+      <div class="pin car" style="top:54%;left:52%" data-type="car" data-title="Bourbon Windsor" data-info="Sound4Sound Studio illegal op, Stockyard. Clear site."><div class="pin-tooltip">Bourbon Windsor</div></div>
+      <div class="pin car" style="top:58%;left:55%" data-type="car" data-title="Cherry Bomb Chino" data-info="Saber Shipping Yard / Casa Guardia, west Little Cuba."><div class="pin-tooltip">Cherry Bomb</div></div>
+      <div class="pin car" style="top:44%;left:58%" data-type="car" data-title="Black Widow Emerus" data-info="SCOOP container, northeast Port of Vice City. Cut-off tool. No tracker."><div class="pin-tooltip">Black Widow</div></div>
+      
+      <div class="pin car" style="top:46%;left:52%" data-type="car" data-title="Pegassi ’96 Infernus" data-info="Level 7 Crosstown Police Station car park, NW 9th St. Follow officer in, stunt jump exit."><div class="pin-tooltip">Infernus ’96</div></div>
+      <div class="pin car" style="top:39%;left:58%" data-type="car" data-title="Pegassi Vitello" data-info="Villa garage on Flamingo Pkwy, Waning Sands. Climb fence, right-hand garage."><div class="pin-tooltip">Vitello</div></div>
+      <div class="pin car" style="top:53%;left:64%" data-type="car" data-title="Pegassi Tempesta" data-info="NE 3rd St street scene around 1pm (tow truck) or Tallaloko Resort."><div class="pin-tooltip">Tempesta</div></div>
+      <div class="pin car" style="top:41%;left:60%" data-type="car" data-title="Pegassi Toros" data-info="Pegassi Residences, Bayside Dr, Tequesta Retreat ~6:30pm. Guards."><div class="pin-tooltip">Toros</div></div>
+      <div class="pin car" style="top:34%;left:42%" data-type="car" data-title="Gauntlet Hellfire" data-info="Nova Auto / M7 Junkyard, Hamlet east of Boone Speedway. Keep low."><div class="pin-tooltip">Hellfire</div></div>
+      <div class="pin car" style="top:50%;left:66%" data-type="car" data-title="Itali RSX" data-info="Vespucci Island house garage or Status Auto Imports. Key Cloner often needed."><div class="pin-tooltip">Itali RSX</div></div>
+      <div class="pin car" style="top:37%;left:74%" data-type="car" data-title="Banshee" data-info="Sweetbay Inn Capri ~3am or Southside showroom."><div class="pin-tooltip">Banshee</div></div>
+      <div class="pin car" style="top:48%;left:61%" data-type="car" data-title="Growler (standard)" data-info="Fig St multi-story garage Ocean Beach ~5pm or Southside dealers."><div class="pin-tooltip">Growler</div></div>
+      <div class="pin car" style="top:43%;left:48%" data-type="car" data-title="Copperheads Gauntlet" data-info="House with hoop over garage, Ambrosia. Unguarded."><div class="pin-tooltip">Copperheads</div></div>
+      <div class="pin car" style="top:57%;left:38%" data-type="car" data-title="Smuggler Caracara" data-info="Brooks Boatworks / warehouse yard, Port Gellhorn. Guarded."><div class="pin-tooltip">Caracara</div></div>
+      <div class="pin car" style="top:36%;left:66%" data-type="car" data-title="Emancipator Stallion" data-info="Wooden garage Frogswater west of Ambrosia. Keypad 120113."><div class="pin-tooltip">Stallion</div></div>
+      <div class="pin car" style="top:55%;left:48%" data-type="car" data-title="Nightlight Schafter" data-info="Casa Guardia rear yard, Little Cuba. No tracker."><div class="pin-tooltip">Schafter</div></div>
+
+      <div class="pin weapon" style="top:38%;left:25%" data-type="weapon" data-title="Palmer Gold AK" data-info="La Polilla Negra KZ-59 upstairs case, Palmer Fishing Warehouse, Bobcat Key."><div class="pin-tooltip">Gold AK</div></div>
+      <div class="pin drug" style="top:46%;left:55%" data-type="drug" data-title="Tyrone Fence" data-info="La Perle. Best narcotics rates Chapter 3+."><div class="pin-tooltip">Tyrone</div></div>
+      <div class="pin egg" style="top:65%;left:42%" data-type="egg" data-title="Skunk Ape" data-info="Night SE Cottonmouth Lake. Deer carcass → follow growls with Focus."><div class="pin-tooltip">Skunk Ape</div></div>
+      <div class="pin egg" style="top:40%;left:28%" data-type="egg" data-title="UFO Abduction" data-info="After 2AM alone, NW Starlet Motel. Chapter 2+."><div class="pin-tooltip">UFO</div></div>
+      <div class="pin egg" style="top:50%;left:72%" data-type="egg" data-title="Dexter Apartment" data-info="Trinity Apartments roof, Washington Island. Full killer kit."><div class="pin-tooltip">Dexter</div></div>
+    
+      <div class="pin bank" style="top:46%;left:58%" data-type="bank" data-title="Shorefront Ocean Beach" data-info="One of the best for stealth. Near multi-story parking. Side door next to elevator. High payout vault."><div class="pin-tooltip">Shorefront</div></div>
+      <div class="pin bank" style="top:44%;left:61%" data-type="bank" data-title="Fleeca Ocean Beach" data-info="Good cover for escape. Alleyways and buildings nearby. Small or large depending on branch."><div class="pin-tooltip">Fleeca OB</div></div>
+      <div class="pin bank" style="top:41%;left:55%" data-type="bank" data-title="Lombank Downtown" data-info="High payout vault ($135k–$205k). Back alley option to block escape."><div class="pin-tooltip">Lombank DT</div></div>
+      <div class="pin bank" style="top:48%;left:63%" data-type="bank" data-title="Lombank Ocean Beach" data-info="Large vault, high take. Multiple access points."><div class="pin-tooltip">Lombank OB</div></div>
+      <div class="pin bank" style="top:39%;left:59%" data-type="bank" data-title="Fleeca Downtown" data-info="Vault job available. Standard security."><div class="pin-tooltip">Fleeca DT</div></div>
+      <div class="pin bank" style="top:52%;left:66%" data-type="bank" data-title="Fleeca near VCIA" data-info="Airport area bank with vault. Good for quick hits."><div class="pin-tooltip">Fleeca VCIA</div></div>
 </div>
-<div class="tab-content" id="tab-cars"><h2>Rare Cars</h2><p>Full car list from original guide restored.</p></div>
-<div class="tab-content" id="tab-gallery"><h2>Gallery</h2><p>Car images section.</p></div>
-<div class="tab-content" id="tab-easter"><h2>Easter Eggs</h2><p>Full easter egg list with how-tos.</p></div>
-<div class="tab-content" id="tab-more"><h2>More</h2><p>Weapons, drugs, codes, secrets.</p></div>
+  </div>
+</div>
+<aside class="info-panel" id="infoPanel">
+  <button class="close-panel" id="closePanel" title="Close">×</button>
+  <h3>Pin Details</h3>
+  <div class="placeholder">Click any map pin for full info.</div>
+</aside></div>
+
+
+<div class="tab-content" id="tab-easter"><section id="easter" style="grid-column:1/-1;">
+  <h2>Easter Eggs & Secrets — Expanded How-Tos</h2>
+  <details open>
+    <summary>Skunk Ape (Bigfoot) — Full Quest Start</summary>
+    <div>
+      <ol>
+        <li>Chapter 1+ free roam, nighttime only.</li>
+        <li>Optional: Pick up Kirk’s “Have you seen the Skunk Ape?” flyer at Skeeter’s Bar in Hamlet or Rusty Anchor in Key Lento. Call Kirk.</li>
+        <li>Southeast of Cottonmouth Lake / Grassrivers forest roads.</li>
+        <li>Find deer carcass. Use Focus to follow growls and tracks.</li>
+        <li>Reach the tree with the effigy. Stand in the green mist until you pass out.</li>
+        <li>Starts the full Strangers & Freaks chain (rewards cash + later rifle/choices).<br><br><strong>Video walkthroughs:</strong><br><a href="https://www.youtube.com/watch?v=4SOON1kBdL8" target="_blank" style="color:#00f0ff;">Full Skunk Ape Quest + All Endings</a><br><a href="https://www.youtube.com/watch?v=noOhPhGc5as" target="_blank" style="color:#00f0ff;">Complete Walkthrough</a></li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>UFO Abduction + Alien Side Content</summary>
+    <div>
+      <ol>
+        <li>Chapter 2+, go completely alone after 2 AM.</li>
+        <li>Road northwest of the Starlet Motel (Kelly County, east of Port Gellhorn).</li>
+        <li>Find abandoned car with flashing lights and open doors.</li>
+        <li>Follow clothes / blue light into the woods.</li>
+        <li>Help the woman → get abducted. Unlocks “The Truth Is Out There” trophy.</li>
+        <li>Later: Alien dream sequence and a restricted alien base for permanent max Health / Stamina / Focus boost.<br><br><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=vk-ZMRR8OBQ" target="_blank" style="color:#00f0ff;">Full Alien Abduction + Quest</a> | <a href="https://www.youtube.com/watch?v=dRflari7pQA" target="_blank" style="color:#00f0ff;">Alien UFO Guide</a></li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Cool Dog (Jet Ski Dog) + Dog Island</summary>
+    <div>
+      <ol>
+        <li>Take a boat into open water — Gambit Bay west of Key Lento works well.</li>
+        <li>Jump in and swim far from land / boat for ~5 minutes.</li>
+        <li>A dog in goggles and life vest on a jet ski appears and rescues you.</li>
+        <li>Stay on. He takes you to a small dog island.</li>
+        <li>Play fetch / throw the ball until he digs up a wallet (~$1,200).</li>
+      </ol>
+      <p>May take a few tries. Works in other open sea areas too.<br><br><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=KPmMFfUvslg" target="_blank" style="color:#00f0ff;">Cool Dog Jet Ski Easter Egg</a></p>
+    </div>
+  </details>
+  <details>
+    <summary>Vice City Portal (Tommy Vercetti)</summary>
+    <div>
+      <ol>
+        <li>Start at Badger Radio Tower / R&D on Key Lento.</li>
+        <li>Visit all 12 LPL substations in the correct order (use community maps).</li>
+        <li>Interact with each panel/terminal.</li>
+        <li>Finish at Reactor 2 / Turtle Head Power Station at night.</li>
+        <li>Reward: Tommy Vercetti Hawaiian shirt + special flag-bearing chopper / Western Malibu Zombie Bobber.<br><br><strong>Videos:</strong> <a href="https://www.youtube.com/watch?v=30u0uIhDzYU" target="_blank" style="color:#00f0ff;">Full Vice City Portal Guide</a> | <a href="https://www.youtube.com/watch?v=C6hrkOeqNzc" target="_blank" style="color:#00f0ff;">Substation Order Guide</a></li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Scarface Motel (Little Friend SMG)</summary>
+    <div>
+      <ol>
+        <li>Sunlite Motel, Shore Drive, Ocean Beach.</li>
+        <li>Noon to ~3 PM. Enter room 3C (or follow the ambush trigger).</li>
+        <li>Survive the sequence.</li>
+        <li>Collect the Little Friend W-10 SMG + cash and cocaine inside.</li>
+      </ol>
+      <p>Also look for Tony Montana shirt at Savannah Restaurant & Bar nearby.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Dexter Apartment / Kill Kit</summary>
+    <div>
+      <ol>
+        <li>Trinity Apartments on Washington Island (Vice Beach).</li>
+        <li>Climb to the roof.</li>
+        <li>Find the full kill kit (syringe, knife, rope, plastic, etc.).</li>
+        <li>Related boat (Slice of Life style) is usually docked nearby.</li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Literal Easter Egg Nest (Radio Tower)</summary>
+    <div>
+      <ol>
+        <li>Tallest radio tower / Bluegrass Radio Mast north of Hamlet (or South Vice-Dale).</li>
+        <li>Climb all the way to the top (takes several minutes).</li>
+        <li>Find the bird’s nest full of painted eggs.</li>
+        <li>Throw one off the tower for a short cutscene of it hitting a car.</li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>More Secrets & References</summary>
+    <div>
+      <ul>
+        <li><strong>Arthur Morgan’s Hat</strong>: Yard sale, southern Port Gellhorn. Chapter 2 daytime. ~$35.</li>
+        <li><strong>Mario Question Block</strong>: Lawton Paper Mill ruins (Moreau / Lummox). Smoke the bong → floating block appears. Jump under it for J/L caps.</li>
+        <li><strong>La Llorona / Ghost Lady</strong>: 1–4 AM alone on the road north of Bret’s Killtelligence in Lummox County. Car glitches, woman crawls toward you.</li>
+        <li><strong>Platypus IV</strong>: Cargo ship at Millport docks. GTA IV reference + code/number on board.</li>
+        <li><strong>Ghost Ship</strong>: St. Lucia Lighthouse area after 10 PM. Cursed Knife reward.</li>
+        <li><strong>Belville Simulation / San Andreas House</strong>: Break into garage in Belville. Conspiracy board about being in a game (references 2021 SA photo).</li>
+        <li><strong>Hellspawn / Circles of Hell</strong>: Port Gellhorn house. Fight Satan for Hellspawn Comshot 12 shotgun + shirt/tattoo/health.</li>
+        <li><strong>Talking Parrot</strong>: Back of Three Sheets Liquor in Key Lento. Talk to it for cash stash tip.</li>
+        <li><strong>Giant Crab Lab</strong>: Gullet Marsh / Pelican Valley research outpost. Crabshack VF5 SMG + cash.</li>
+        <li><strong>No Flusher / Final Flush</strong>: Scan QR posters with WAiNK. Leads to cloning chamber for permanent max stamina.</li>
+        <li><strong>Pennywise Elevator</strong>: Haymarket building, Ocean Beach. Right elevator fills with balloons.</li>
+        <li><strong>Immortal Man</strong>: Near Donnie’s area, Key Lento. Scope him from tower — he stares back and can one-punch kill you.</li>
+        <li><strong>Christmas House</strong>: Key Lento.</li>
+        <li><strong>Fountain of Youth</strong>: Capri.</li>
+        <li><strong>Kraken Sculpture</strong>: Underwater southeast of Gloriana Key (scuba).</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+
+  <details>
+    <summary>Viral / TikTok-Popular Secrets</summary>
+    <div>
+      <ul>
+        <li><strong>Literal Easter Eggs on Radio Tower:</strong> Climb the tallest radio mast (Bluegrass / north of Hamlet area). Nest with real painted eggs at the top + short scene.</li>
+        <li><strong>Pennywise / IT Clown Elevator:</strong> Haymarket Building elevator in Ocean Beach, 10pm–2am, filled with balloons. Clown appears.</li>
+        <li><strong>Christine Killer Car:</strong> Farm garage (license plate gives it away) — Stephen King reference.</li>
+        <li><strong>Ninja Turtles:</strong> End of a storm drain — four turtles with pizza boxes.</li>
+        <li><strong>Rhythm of the Night Hidden Message:</strong> CircoLoco Records Radio track has a distorted spoken riddle around 1:48 (unsolved / linked to underwater ruins by some).</li>
+        <li><strong>Vice City 2002 Portal:</strong> Power Key Lento radio tower → hit 12 LPL substations spelling LIFEISPASSINGMEBY → portal at Turtle Head Power Station. Rewards Tommy’s shirt + bike.</li>
+        <li><strong>Satan / Circles of Hell:</strong> Nighttime ritual in red-lit garage (northern Port Gellhorn), alone. Boss fight + Hellspawn shotgun.</li>
+        <li><strong>Alien Bunker / Clones:</strong> Codes like 2341 or 3612 linked to bunkers and clone theories (Frampton Islands etc.). Community-discovered via social media.</li>
+      </ul>
+      <p>Many of these blew up on TikTok and YouTube first. Search “GTA 6 [name] TikTok” or “easter egg walkthrough” for video help if steps confuse you.</p>
+    </div>
+  </details>
+<div class="tab-content" id="tab-cars"><section id="randy" style="grid-column:1/-1;">
+  <h2>Randy’s Wish List Cars</h2>
+  <p>Unlocks after Chapter 3 “Clonin’ Keys, Makin’ Gs”. Steal ~20–22 luxury cars and deliver to Leonida Auto World in Balsero. Completing unlocks Advanced Tracker registration. Many have fixed spawns or frequent dealership/rich area locations.</p>
+  <table>
+    <tr><th>Car</th><th>Location Notes</th></tr>
+    <tr><td>Granforma Zorrusso</td><td>Hathaway Apartments garage, Ocean Beach (story — gives Key Cloner)</td></tr>
+    <tr><td>Pegassi Vitello</td><td>Villa garage, Waning Sands / Flamingo Parkway (right-hand garage)</td></tr>
+    <tr><td>Pegassi ’96 Infernus</td><td>Crosstown Police Station parking garage, 7th floor</td></tr>
+    <tr><td>Pegassi Tempesta</td><td>Tallaloko Resort or Vespucci Island driveway</td></tr>
+    <tr><td>Bravado Banshee</td><td>Sunrise Premium Autos showroom, Southside</td></tr>
+    <tr><td>Pfister Growler</td><td>Southside dealers or La Perle pink (code 92665)</td></tr>
+    <tr><td>Ascot Paragon</td><td>Status Auto Imports (Bayside) or Chateau Cellerica</td></tr>
+    <tr><td>Grotti Itali RSX</td><td>Status Auto Imports or Vespucci Island villa garage</td></tr>
+    <tr><td>Buckingham Windsor Drop</td><td>Status Auto Imports showroom</td></tr>
+    <tr><td>Buckingham Jubilee</td><td>Status Auto Imports or Capri mansions</td></tr>
+    <tr><td>Benefactor Dubsta</td><td>Outside Status Auto Imports (left of entrance)</td></tr>
+    <tr><td>Piccia Furia</td><td>Peacock Estates mansion garage or Vespucci Island</td></tr>
+    <tr><td>Bravado Gauntlet Hellfire</td><td>Hamlet junkyard (M7 / Nova Auto)</td></tr>
+    <tr><td>Ocelot Jugular</td><td>Belville house garage</td></tr>
+    <tr><td>Gallivanter Baller ST-D</td><td>Casanova Island driveway or Southside dealer</td></tr>
+    <tr><td>Truffade Thrax</td><td>Dalton Island Club (ferry) — final delivery (or Node’s no-tracker version)</td></tr>
+  </table>
+  <p>Many others spawn at Bayside/Southside dealerships or rich neighborhood driveways. Sleep or complete missions if a random one isn’t present. Fix cars before delivery for better pay.</p>
+</section>
+
+<section id="rare-cars">
+  <h2>More Rare Standout Vehicle Locations</h2>
+  <p>There are ~280–281 Standout (unique) vehicles at fixed spots. Below is an expanded list of high-value and commonly sought ones (approximate positions — cross-reference live community maps for exact pins).</p>
+  <table>
+    <tr><th>Vehicle</th><th>Location</th><th>Notes / Requirements</th></tr>
+    <tr><td>Royal Ruby Emerus</td><td>Vespucci Mansion open garage, Neptune Circle</td><td>Guards. No tracker. ~$29,900</td></tr>
+    <tr><td>Purple Drank Emerus</td><td>Chatfield Storage & Logistics container, Waxman Island</td><td>Clear op. No tracker</td></tr>
+    <tr><td>Black Widow Emerus</td><td>SCOOP container, NE Port of Vice City</td><td>Cut-off tool. No tracker. Top speed</td></tr>
+    <tr><td>Seaspray Emerus</td><td>Locked garage, NW Capri</td><td>Key Cloner. Speed 8.9</td></tr>
+    <tr><td>Gold Rush Tempesta</td><td>Cirque de Cuisine / Crimson Palms upper parking, Ocean Beach / Washington Beach</td><td>Key Cloner + advanced tracker</td></tr>
+    <tr><td>Charred Toros</td><td>La Perle Trap House front yard (NW 10th Ave)</td><td>No tracker. ~$8,950</td></tr>
+    <tr><td>Lustrous Toros</td><td>Southern Casanova Island mansion garage</td><td>Key Cloner. Gold SUV</td></tr>
+    <tr><td>Devil’s Rope Gauntlet</td><td>Hog Stars / Final Chapter biker garage, Ambrosia</td><td>Unlocked. Fastest muscle</td></tr>
+    <tr><td>Copperheads Gauntlet</td><td>House with hoop over garage, Ambrosia</td><td>Unguarded</td></tr>
+    <tr><td>Firebug Dominator</td><td>La Cascara Motel operation, west Port Gellhorn</td><td>Gang site</td></tr>
+    <tr><td>Bourbon Windsor</td><td>Sound4Sound Studio, Stockyard</td><td>Clear op. No tracker</td></tr>
+    <tr><td>Class Act Comet</td><td>SW Starfish Island mansion driveway</td><td>Key Cloner. Speed 8.5</td></tr>
+    <tr><td>Dragon Gate Furia</td><td>Y Hotel valet drop-off, Washington Beach</td><td>Chapter 4 only — guest leaves keys</td></tr>
+    <tr><td>Big Cat Furia</td><td>NE Starfish Island mansion driveway</td><td>Key Cloner. Leopard print</td></tr>
+    <tr><td>Tsunami Zorrusso</td><td>SE Peacock Estates mansion garage</td><td>Key Cloner + advanced tracker</td></tr>
+    <tr><td>Gold Rope Infernus</td><td>Open garage under porch, Reservoir St, north Ambrosia</td><td>Advanced tracker</td></tr>
+    <tr><td>Pegassi ’96 Infernus</td><td>Level 7, Crosstown Police Station car park (NW 9th St)</td><td>Follow officer in; stunt jump exit</td></tr>
+    <tr><td>Pegassi Vitello</td><td>Villa garage, Flamingo Pkwy, Waning Sands</td><td>Climb fence; right-hand garage</td></tr>
+    <tr><td>Pegassi Tempesta</td><td>NE 3rd St street scene (tow truck, ~1pm) or Tallaloko Resort</td><td>Scare owner / free from tow</td></tr>
+    <tr><td>Pegassi Toros</td><td>Pegassi Residences, Bayside Dr, Tequesta Retreat (~6:30pm)</td><td>Guards nearby</td></tr>
+    <tr><td>Bravado Gauntlet Hellfire</td><td>Nova Auto / M7 Junkyard, Hamlet (east of Boone Speedway)</td><td>Keep low along right side</td></tr>
+    <tr><td>Grotti Itali RSX</td><td>Vespucci Island house garage or Status Auto Imports</td><td>Key Cloner often needed</td></tr>
+    <tr><td>Bravado Banshee</td><td>Sweetbay Inn, East Buckley Dr, Capri (~3am) or Southside showroom</td><td>Time-sensitive</td></tr>
+    <tr><td>Pfister Growler</td><td>Fig St multi-story garage, Ocean Beach (~5pm) or Southside dealers</td><td>Also pink version in La Perle (code 92665)</td></tr>
+    <tr><td>Andrew Node’s Thrax</td><td>Starfish Island mansion garage</td><td>10 No Flusher tags + code 8554013. No tracker. Fastest keepable</td></tr>
+    <tr><td>Paul Walker Penumbra FF</td><td>Villa garage middle of Vespucci Island (Neptune Circle)</td><td>Slim Jim / side door. No tracker. ~$6,750</td></tr>
+    <tr><td>Status RSX</td><td>Gellhorn International Raceway paddock</td><td>Key Cloner. Stock car</td></tr>
+    <tr><td>Cherry Bomb Chino</td><td>Saber Shipping Yard / Casa Guardia, Little Cuba</td><td>Gang compound</td></tr>
+    <tr><td>Bloodbath Phoenix</td><td>Slator Towing chop shop, SE Salton</td><td>Guarded</td></tr>
+    <tr><td>Applesauce Bobcat</td><td>Red Apple Orchard garage</td><td>Code 360782</td></tr>
+    <tr><td>Emancipator Stallion</td><td>Wooden garage, Frogswater (west of Ambrosia)</td><td>Keypad 120113. Bulletproof options nearby</td></tr>
+    <tr><td>Nightlight Schafter</td><td>Casa Guardia rear yard, Little Cuba</td><td>Gang site. No tracker</td></tr>
+    <tr><td>Monarch Avarus (bike)</td><td>Shed behind The Thirsty Wolf, SR-27, north Belville</td><td>No tracker</td></tr>
+    <tr><td>Pixel Elegy</td><td>Container, Capri Construction Yard</td><td>Heavy vehicle + cut-off tool</td></tr>
+    <tr><td>Caliente Picador</td><td>Container, Breakwater Quarry trainyard, North Mariana</td><td>Bulldozer + cut-off</td></tr>
+    <tr><td>Drifter Elegy</td><td>Qwick-Fix workshop behind Gellhorn Raceway drag strip</td><td>Drift car</td></tr>
+    <tr><td>Beer Nuts Yosemite</td><td>Gellhorn Ave, Port Gellhorn</td><td>Pickup. Alarm</td></tr>
+    <tr><td>Ghosts Exposed Parkland</td><td>Fortuna St, Capri</td><td>Sedan</td></tr>
+    <tr><td>Albany Teniente Mañana</td><td>Nova Auto Junkyard, Hamlet</td><td>Gold lowrider. Plate 7777</td></tr>
+    <tr><td>Smuggler / Truth & Justice Caracara</td><td>Brooks Boatworks / warehouse yard, Port Gellhorn</td><td>Guarded pickups</td></tr>
+  </table>
+  <p><strong>Tips:</strong> Always scan with WAiNK first. No-tracker cars are the best early keeps. Register at DMV/Moses to make them permanent. Many more (~200+) sit in garages, driveways, containers, and the 39 illegal operations. Pins on the map above are approximate — use community interactive maps for precise spots.</p>
+</section></div>
+
+<div class="tab-content" id="tab-weapons"><section id="weapons" style="grid-column:1/-1;">
+  <h2>Weapons & Unique Variants</h2>
+  <p>Around 130 unique weapon variants exist. A gold icon appears on the minimap when close. Standards are bought at Ammu-Nation style stores.</p>
+  <ul>
+    <li><strong>La Polilla Negra KZ-59</strong> (gold AK) — Palmer Fishing Warehouse, Bobcat Key / Watson Bay, upstairs case.</li>
+    <li><strong>Cruel Huntsman’s SM-69</strong> — Pelican Valley hunter cabin (Chapter 1).</li>
+    <li><strong>Kingfishers Laird 350</strong> — Manatee Motel, Gullet Marsh.</li>
+    <li><strong>Chromium W-10</strong> — La Perle Trap House.</li>
+    <li><strong>Cockroach Xtreme 556</strong> — Tequesta motel garage behind toilet paper.</li>
+    <li>Many more inside the ~39 illegal gang operations.</li>
+  </ul>
+</section></div>
+
+<div class="tab-content" id="tab-more"><section id="drugs" style="grid-column:1/-1;">
+  <h2>Best Drug Spots & Fences</h2>
+  <p>Main renewable source: ~39 illegal gang operations (yellow icons). Also 125 cocaine flamingos (black & white beak — shoot them).</p>
+  <ul>
+    <li><strong>Tyrone (La Perle)</strong> — Best narcotics rates from Chapter 3 onward. Destroy Kitty Litter labs to improve his rate further.</li>
+    <li><strong>Yasmani (Little Cuba)</strong> — Better for jewelry and marked bills.</li>
+    <li>Weed Grow (north of Millport) — large haul.</li>
+    <li>La Cascara Motel (Port Gellhorn) — heavy weed/pills.</li>
+    <li>Cottonmouth swamp car — respawning cocaine bags (farm by leaving and returning).</li>
+  </ul>
+</section>
+
+<section id="cool" style="grid-column:1/-1;">
+  <h2>Other Cool Locations & Secrets</h2>
+  <ul>
+    <li><strong>Black Widow Emerus</strong> — Yellow SCOOP container, Port Vice City. Need a saw.</li>
+    <li><strong>Boone Speedway trailer</strong> — Save/reload for a free Thrax spawn.</li>
+    <li><strong>No Flusher tags</strong> — 15 blue toilet symbols around Vice Beach. Scanning 10 starts the path to Node’s Thrax.</li>
+    <li><strong>Vespucci Mansion</strong> — Guarded robbery target on the same island as the Paul Walker car (different property).</li>
+    <li><strong>Stunt Jumps</strong> — 130 total. 50 unlocks Unlimited Nitrous cheat.</li>
+    <li><strong>Under-the-Bridge flights</strong> — Hundreds for helicopter/plane challenges.</li>
+    <li>Properties, businesses, and story progression unlock more of the 6 major regions: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, and Mount Kalaga.</li>
+  </ul>
+</section>
+
+<section id="more-secrets" style="grid-column:1/-1;">
+  <h2>Even More Secrets + Unsolved Mysteries</h2>
+  <details open>
+    <summary>President Russo Bunkers (Tank + Weapons)</summary>
+    <div>
+      <ol>
+        <li>Start at the Downtown Vice City memorial. Talk to José Bermúdez.</li>
+        <li>Follow the chain to his Little Cuba apartment and the recording.</li>
+        <li>Sharktooth Island bunker — door code <strong>010317</strong>. Safe inside with Russo’s 1922.</li>
+        <li>IAA Black Site / hatch near Big Pine / Tola Bay — code <strong>085355</strong>.</li>
+        <li>Reward: Hauners Ridgway tank (keepable), Cold War 556, and more unique weapons.<br><br><strong>Videos:</strong> <a href="https://www.youtube.com/watch?v=ZpJGPRfKeh8" target="_blank" style="color:#00f0ff;">Complete Russo Bunker Walkthrough</a> | <a href="https://www.youtube.com/watch?v=DIy6x-vpHzM" target="_blank" style="color:#00f0ff;">Full Questline</a></li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Four Horses / Evergreen Cabin (Code 7304)</summary>
+    <div>
+      <ol>
+        <li>Find the four horse monuments (Manifest Canyon is the big one). Each has symbols.</li>
+        <li>After Chapter 2, photograph specific emails (Marcus Fielding at Poppers in Watson Bay, etc.).</li>
+        <li>Go to Evergreen Cabin on Lake Tallaloko. Enter code <strong>7304</strong>.</li>
+        <li>Get the Tallaloko Knife + jewelry lockbox (~$67k) + ritual room content.</li>
+      </ol>
+      <p>Part of a larger cult mystery. Dalton Island has related locked areas.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Circles of Hell / Satan Fight</summary>
+    <div>
+      <ol>
+        <li>Northern Port Gellhorn — red-lit “Circles of Hell” house/garage.</li>
+        <li>Midnight to 4 AM, alone, Chapter 2+.</li>
+        <li>Accept the ritual invitation from the metalheads.</li>
+        <li>Fight Satan. Reward: Hellspawn Comshot 12 shotgun, shirt, tattoo, permanent health boost.<br><br><strong>Video:</strong> <a href="https://www.youtube.com/watch?v=jZYMhfi9O68" target="_blank" style="color:#00f0ff;">Circles of Hell + Satan Boss Fight</a></li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Giant Crab Lab (Pelican Valley)</summary>
+    <div>
+      <ol>
+        <li>Crab research outpost in Gullet Marsh / Pelican Valley.</li>
+        <li>Turn on the power. Log into the computer (password CLEAVES or similar).</li>
+        <li>Survive the giant crab.</li>
+        <li>Safe code <strong>0072</strong>, dock/boathouse code <strong>0212</strong>.</li>
+        <li>Rewards: Crabshack VF5 SMG + ~$10,000.</li>
+      </ol>
+    </div>
+  </details>
+  <details>
+    <summary>Unsolved Mysteries (as of late Dec 2026)</summary>
+    <div>
+      <ul>
+        <li><strong>The Gliding Man</strong> — Four firewatch towers in Mount Kalaga National Park. Logbooks describe a humanoid figure. No confirmed interaction or reward yet.</li>
+        <li><strong>Rhythm of the Night</strong> — Hidden distorted message on CircoLoco Records Radio. Points toward underwater stone ruins (“Atlantis”) in Leonida Bay. Unsolved.</li>
+        <li><strong>Nancy’s Code 7522</strong> — Manifest Canyon cell tower trail leads to her body and Crawler. The code on the cabinet is still open.</li>
+        <li><strong>Meteorites of Immortality</strong> — Woman at Sands of Time ages and dies when she gives you a meteorite. Hundreds of meteorites exist; full effect unknown.</li>
+        <li><strong>Frampton Island Bunker</strong> — After Final Flush you can find Jason/Lucia clones. Deeper purpose unsolved.</li>
+        <li><strong>Werewolf clues</strong> — MacAlister Gold Mine area. Unconfirmed.</li>
+        <li><strong>Dalton Island locked tunnels</strong> — Related to the horse cult. Still closed.</li>
+      </ul>
+      <p>These are actively being investigated by the community. Check interactive maps and recent reports for updates.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Quick Extra Cool Spots</summary>
+    <div>
+      <ul>
+        <li><strong>Saw Manhunt</strong> — Night on Hyde Island alone. Ends with Island Poacher FF-50 sniper + big cash.</li>
+        <li><strong>Silent Hill Marbelle Hotel</strong> — Fog event + Crowex watch.</li>
+        <li><strong>Red Hulk</strong> — Kyle McKittrick’s farm, Chapter 3.</li>
+        <li><strong>TMNT</strong> — Storm drain with four turtles and pizza.</li>
+        <li><strong>Michael’s Boat</strong> — Outside Jason’s first safehouse. GPS still set to Los Santos.</li>
+        <li><strong>Niko Bellic cameo</strong> — Chapter 5 story moment.</li>
+        <li><strong>P-996 Lazer</strong> — Inside Mile Zero Air Station.</li>
+        <li><strong>Christmas House</strong> — North Key Lento, lit all year.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+<section id="videos" style="grid-column:1/-1;">
+  <h2>Recommended Video Walkthroughs</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=4SOON1kBdL8" target="_blank" style="color:#00f0ff;">Skunk Ape Full Quest + Endings</a></li>
+    <li><a href="https://www.youtube.com/watch?v=vk-ZMRR8OBQ" target="_blank" style="color:#00f0ff;">UFO Abduction + Alien Quest</a></li>
+    <li><a href="https://www.youtube.com/watch?v=KPmMFfUvslg" target="_blank" style="color:#00f0ff;">Cool Dog on Jet Ski</a></li>
+    <li><a href="https://www.youtube.com/watch?v=72Lakfd7q4E" target="_blank" style="color:#00f0ff;">Quick UFO Encounter</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ZpJGPRfKeh8" target="_blank" style="color:#00f0ff;">President Russo Bunkers (Tank + Codes)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=jZYMhfi9O68" target="_blank" style="color:#00f0ff;">Satan / Circles of Hell Boss Fight</a></li>
+    <li><a href="https://www.youtube.com/watch?v=30u0uIhDzYU" target="_blank" style="color:#00f0ff;">Vice City Portal (Tommy Vercetti)</a></li>
+    <li>Search YouTube for “GTA 6 [Easter egg name] walkthrough” for anything else.</li>
+  </ul>
+  <p>Videos help a lot when locations or triggers are finicky. Always cross-check with recent uploads.</p>
+</section></div>
+
+<footer>
+  GTA 6 Complete Advanced Guide • Click pins • Full how-tos • Fan-made, not affiliated with Rockstar. Map © Rockstar Games. Pins approximate — use community interactive maps for exact 100% tracking.
+</footer>
+<section id="missable-weapons">
+  <h2>Missable Unique Weapons (Don’t Miss These!)</h2>
+  <p>There are ~130 unique/named weapon variants. Once picked up they permanently unlock in the shared weapon locker. These are the main ones you can permanently miss:</p>
+  <ul>
+    <li><strong>Donnie’s H&L .38</strong> (Chapter 1, Don Gone) – Loot the trunk of Donnie’s red car <em>before</em> it’s destroyed. Strictly missable.</li>
+    <li><strong>Monty’s 1922</strong> (Chapter 3, The Missing Link) – On the floor of the photo room (as Lucia).</li>
+    <li><strong>Gil’s Kalinga .50</strong> (Chapter 3, Safe Word) – Inside the practice safe.</li>
+    <li><strong>DWNPLY’s K17</strong> (Chapter 4, Headliners) – Choose to stay at the club and check the back room.</li>
+    <li><strong>Francisco’s LMG-6</strong> (Chapter 4, VCIA Takedown) – On the ground during the final fight, before you get in the van.</li>
+    <li><strong>Pete’s KZ-59</strong> (The Last Mile / Passing the Torch) – Hangar back room.</li>
+    <li><strong>Island Poacher FF-50</strong> – Hyde Island night manhunt (on the hunter’s body).</li>
+    <li><strong>Marabunta Grande Hobo</strong> – During the Hamlet Storage kidnapping event.</li>
+    <li><strong>Furry DW-9</strong> – No Paws Clause (choose the gun, not the cash).</li>
+    <li><strong>Little Friend W-10</strong> – Scarface scene at Sunlite Motel (noon–1pm window).</li>
+  </ul>
+  <p>Early free uniques in Chapter 1 include Assassin Nipper .38 (Permit Keys wreck), Smuggler Gorse 425, Swamp Bait Akulus, Crabshack VF5 (from the Giant Crab lab), and more around Pelican Valley.</p>
+</section>
+
+<section id="high-value-secrets">
+  <h2>More High-Value Secrets & Rewards</h2>
+
+  <details>
+    <summary>Tallest Tower Literal Easter Egg</summary>
+    <p>Bluegrass Radio Mast (tallest structure in Leonida), south of Bluegrass / north of Hamlet, above the prison.</p>
+    <ol>
+      <li>Climb the ladders (~6–7 minutes).</li>
+      <li>At the top, pick up a striped egg from the bird’s nest.</li>
+      <li>Throw it off the platform.</li>
+      <li>Cutscene of the egg smashing a real estate agent’s windshield. A collectible card is also on the way up, plus a parachute at the top for base jumping.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>No Flushers → Free Tracker-less Truffade Thrax</summary>
+    <p>Scan blue “Don’t Flush” toilet tags / QR posters with WAiNK (mainly Vice Beach). After enough scans you get invited to the Ocean Beach hideout.</p>
+    <ul>
+      <li>Hideout code: <strong>8554013</strong> (on the back of the note by the keypad).</li>
+      <li>Leads to Andrew Node’s mansion on Starfish Island (Sabal/Savile Circle). His custom Thrax has no tracker/alarm.</li>
+      <li>Separate Final Flush path (meet Dr. Merle at Frank’s Waffles) gives permanent max Stamina. Sewerage bunker code <strong>3612</strong> on the northern coast shows the bodies.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Giant Crab Lab (Crabshack VF5 SMG + Cash)</summary>
+    <p>Abandoned research outpost in Gullet Marsh, southwest Pelican Valley (boat easiest).</p>
+    <ol>
+      <li>Restore power at the breaker box outside.</li>
+      <li>Password on computer: <strong>CLEAVES</strong> (scratched in side room floor). Read the journal → crab drops on you (you break free).</li>
+      <li>Safe: <strong>0072</strong></li>
+      <li>Boathouse keypad: <strong>0212</strong> → Crabshack VF5 SMG + cash next to the body.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>Hyde Island Manhunt (Island Poacher FF-50)</summary>
+    <p>Go to Hyde Island alone at night. You’ll be darted, wake with a collar in a container, and have to hunt/kill the poacher. Reward: Island Poacher FF-50 heavy sniper + ~$20–30k cash.</p>
+  </details>
+
+  <details>
+    <summary>Other Notable Rewards</summary>
+    <ul>
+      <li>Ghost Ship at St. Lucia Lighthouse (after 10pm) → Cursed Knife.</li>
+      <li>GTA 6 Scarface scene near Sunlite Motel (noon–1pm) → Little Friend W-10.</li>
+      <li>Arthur Morgan’s hat at a yard sale south of Port Gellhorn (~$35).</li>
+      <li>Dexter-style kill kit on Trinity Apartments roof, Washington Beach.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="collectibles-overview">
+  <h2>Collectibles Overview (100% Targets)</h2>
+  <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
+    <tr style="background:#1a1a2e;"><th style="padding:8px; text-align:left;">Collectible</th><th>Total</th><th>Needed for 100%</th></tr>
+    <tr><td>Collectible Cards</td><td>480 (18 sets)</td><td>15 full sets</td></tr>
+    <tr><td>Cocaine Flamingos</td><td>125 (black-and-white beak = real)</td><td>100 destroyed</td></tr>
+    <tr><td>WAiNK Scans</td><td>~108 (landmarks, curiosities, sculptures, No Flusher tags, Peewees)</td><td>100</td></tr>
+    <tr><td>Underwater Discoveries</td><td>33</td><td>All 33</td></tr>
+    <tr><td>Meditation Spots</td><td>18 (mostly dual Jason/Lucia)</td><td>15</td></tr>
+    <tr><td>Magazines / Books / Comics</td><td>~34</td><td>30</td></tr>
+    <tr><td>Kenton’s Treasure Sets</td><td>7 dive sites</td><td>5</td></tr>
+    <tr><td>Styles (watches, tattoos, etc.)</td><td>79</td><td>70</td></tr>
+  </table>
+  <p>50 flamingos unlock the Inflatable Flamingo cheat. 3 card sets = Don’t Touch My Deck trophy. 100 WAiNK = You WAiNKer! trophy. All meditations = Positive Mental Attitude. Flamingos drop narcotics you can sell to fences (Tyrone etc.).</p>
+</section>
+
+<section id="unsolved-mysteries">
+  <h2>Unsolved Mysteries (As of Late Dec 2026)</h2>
+
+  <details>
+    <summary>The Gliding Man (Mount Kalaga Firewatch Towers)</summary>
+    <p>Four towers in Mount Kalaga National Park: Switchback, Kalaga, Stone Hills, and burned Moreau.</p>
+    <ul>
+      <li>Logbooks document strange lights, radio interference, and sightings of a “Gliding Man.”</li>
+      <li>Stone Hills shed code: <strong>69185</strong> (contains the big drawing of the figure with eye/atom symbols).</li>
+      <li>Visit Moreau Tower at night for radio noises (builds toward 3 AM).</li>
+      <li>No confirmed ending or reward yet. Theories link it to UFO abductions (video of a man being taken near a shack on the path).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Rhythm of the Night Hidden Message</summary>
+    <p>On CircoLoco Records Radio (Michael Bibi track). Around the 1:49 mark a distorted voice gives directions:</p>
+    <ul>
+      <li>Drive beyond the marshes, past broken signs where the radio fades to black.</li>
+      <li>A road you shouldn’t be on / town you shouldn’t see, hidden beneath the palms by a midnight sea.</li>
+      <li>Lighthouse burning miles from shore; voice in the airwaves; “city under grass where nothing is as it seems.”</li>
+    </ul>
+    <p>Still unsolved — no confirmed location or reward. Speculated ties to Gliding Man / underwater ruins / Atlantis references.</p>
+  </details>
+
+  <details>
+    <summary>Other Open Mysteries</summary>
+    <ul>
+      <li>No Flushers clones (bodies in the northern sewerage bunker after Final Flush).</li>
+      <li>Meteorites of Immortality (Sands of Time retirement home woman ages and dies after giving one).</li>
+      <li>Nancy and the Chinese Government (Manifest Canyon body + code 7522).</li>
+      <li>Four Horses / cult elements (partially solved via code 7304 at Evergreen cabin for Tallaloko Knife + jewelry).</li>
+    </ul>
+  </details>
+</section>
+
+<section id="underwater-money">
+  <h2>Underwater Spots & Best Money Methods</h2>
+  <ul>
+    <li><strong>Underwater Discoveries:</strong> 33 total (all needed for 100%). Includes shipwrecks, caves (Selkie Hole in Emerald Springs has multiple meteorite chunks), and Kenton’s treasure sets (7 dive sites, 5 needed).</li>
+    <li><strong>Cocaine Flamingos:</strong> Shoot black-and-white beak ones → sell the packages to fences (Tyrone is a key one). 125 total, 100 for 100%.</li>
+    <li><strong>Drug Operations / Flamingo farming + fence sales</strong> remain one of the most consistent early-to-mid game cash sources.</li>
+    <li>Other strong methods: heist prep, illegal operations, unique vehicle sales (especially tracker-free rares like the No Flushers Thrax), and collectible card flipping at pawn shops.</li>
+  </ul>
+  <p>Explorer’s Knife is deep in Selkie Hole waters if you want a unique melee while diving.</p>
+</section>
+
+<section id="classic-vice-city">
+  <h2>Classic GTA: Vice City Secrets & References</h2>
+  <p>These are the most famous Easter eggs and secrets from the original 2002 <em>GTA: Vice City</em>. Many are pure nostalgia, and some get subtle nods in GTA 6.</p>
+
+  <details>
+    <summary>Apartment 3C – Scarface Chainsaw Bathroom</summary>
+    <p>South of the Ocean Beach Pay ’n’ Spray. Enter the pink apartment building and go upstairs into Apartment 3C. Inside the bathroom you’ll find blood everywhere and a chainsaw hanging — a direct recreation of the infamous <em>Scarface</em> scene.</p>
+  </details>
+
+  <details>
+    <summary>Literal Chocolate Easter Egg</summary>
+    <p>Near the VCN (Vice City News) building and helipad in Downtown. Jump through a specific non-solid window on the building to enter a small room containing a giant chocolate Easter egg on a pedestal with a “Happy Easter” sign.</p>
+  </details>
+
+  <details>
+    <summary>Cement Shoes / “Sleeps with the Fishes”</summary>
+    <p>Classic mafia dump victims with concrete shoes underwater. One is located near the shore between Downtown and Leaf Links; another is near Washington Beach. Best seen from a boat.</p>
+  </details>
+
+  <details>
+    <summary>Rockstar Logo Pool & Female Torso Pool</summary>
+    <p>On Starfish Island you’ll find a swimming pool shaped like the Rockstar Games logo. Nearby is another pool shaped like a woman’s torso.</p>
+  </details>
+
+  <details>
+    <summary>Langer Building Genitalia Lights</summary>
+    <p>At night (roughly 11pm–midnight), the lit windows of the large Langer building in Vice Point form a phallic shape. Every 15 in-game minutes a fountain on the roof activates for extra effect.</p>
+  </details>
+
+  <details>
+    <summary>Village People at the Malibu Club</summary>
+    <p>Inside the Malibu Club, the dancers on stage are dressed and posed to resemble the Village People.</p>
+  </details>
+
+  <details>
+    <summary>Other Notable Secrets</summary>
+    <ul>
+      <li>Rockstar logos painted on sewer walls in Little Haiti and on various billboards/planes.</li>
+      <li>Billboards in Little Haiti that say “Welcome to Hell” and “Life’s a Bitch”.</li>
+      <li>Fake moon landing set inside the film studio.</li>
+      <li>Gravestone for Rockstar map artist Steve Mulholland at Funeraria Romero.</li>
+      <li>Humorous signs around the city (“Don’t even THINK of parking here!”, “Don’t pee in our pool!”, etc.).</li>
+      <li>Underwater shipwrecks (one with a submarine nearby).</li>
+      <li>Pedestrian wearing a Michael Jackson <em>Thriller</em>-style jacket.</li>
+      <li><strong>Shoot the Moon:</strong> At night, shoot the moon with a sniper rifle to cycle through different sizes (up to 7 variants).</li>
+      <li><strong>Rockstar Video Games Store:</strong> In Ocean Beach near the Pole Position Club — features the Rockstar logo and artwork of 8-Ball, El Burro, Kenji, and Maria from GTA 3 (originally named “Rockster”).</li>
+      <li><strong>Rockstar Cash:</strong> Look closely at money in the Vercetti Estate safe or Ocean View Hotel — the bills feature a face resembling Sam Houser and the date 04101998 (Rockstar’s founding date).</li>
+      <li><strong>Chariot Hotel Message:</strong> Window text reads “Don’t just jump; Hyperjump!”</li>
+      <li>Various movie/TV nods (e.g., Autocide targets named after characters from rival games).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Hidden Packages (100 Collectibles)</summary>
+    <p>There are 100 green tiki-style hidden packages scattered across Vice City. Each gives $100. Collecting every 10 unlocks permanent weapon/armor spawns at your safehouses (Ocean View Hotel, Vercetti Estate, Hyman Condo):</p>
+    <ul>
+      <li>10: Body Armor</li>
+      <li>20: Chainsaw</li>
+      <li>30: Colt Python / .357</li>
+      <li>40: Flamethrower</li>
+      <li>50: Sniper Rifle</li>
+      <li>60: Minigun</li>
+      <li>70: Rocket Launcher</li>
+      <li>80: Sea Sparrow helicopter (spawns behind Vercetti Estate)</li>
+      <li>90: Rhino tank (spawns at Fort Baxter Air Base)</li>
+      <li>100: Hunter attack helicopter + $100,000 bonus</li>
+    </ul>
+    <p>Must be collected on foot. Required for 100% completion. Packages are a reference to cocaine smuggling in a Miami Vice episode.</p>
+  </details>
+
+  <details>
+    <summary>Secret Vehicles</summary>
+    <ul>
+      <li>Bloodring Banger — Complete the Bloodring event at Hyman Memorial Stadium.</li>
+      <li>Deluxo & Hotring Racer — Unlock by completing car lists at the Sunshine Autos showroom.</li>
+      <li>Black Sanchez / Black Voodoo — Specific mission steals.</li>
+      <li>Bulletproof Admiral variants — Obtainable during the Guardian Angels mission.</li>
+    </ul>
+  </details>
+
+  <p style="margin-top:1rem; color:#00f0ff;"><strong>GTA 6 Connection:</strong> The big modern throwback is the Vice City Portal Easter egg (already detailed above), which uses the classic “LIFE IS PASSING ME BY” cheat and rewards Tommy Vercetti’s shirt + chopper.</p>
+</section>
+
+<section id="cheats">
+  <h2>Cheats (Story Mode)</h2>
+  <p>Open the phone, hold L1/LB + press R1/RB, then enter the D-pad sequence. Most unlock after story progress or specific actions.</p>
+  <ul>
+    <li>Full health / armor restore</li>
+    <li>Wanted level up/down</li>
+    <li>Spawn vehicles (including some specials after unlocking)</li>
+    <li>Weapon sets</li>
+    <li>Inflatable Flamingo (after destroying 50 cocaine flamingos)</li>
+    <li>Time-of-day cheats (after collecting enough luxury watches)</li>
+    <li>And many more story-unlocked sequences — check your phone cheats list in-game for the full set.</li>
+  </ul>
+</section>
+
+<section id="codes">
+  <h2>Safe, Door & Garage Codes</h2>
+  <ul>
+    <li><strong>8554013</strong> — No Flushers / Andrew Node hideout (Thrax)</li>
+    <li><strong>92665</strong> — La Perle garage (Pink Growler)</li>
+    <li><strong>3612</strong> — Sewerage bunker (No Flushers bodies)</li>
+    <li><strong>7304</strong> — Evergreen Cabin (Four Horses / Tallaloko Knife)</li>
+    <li><strong>0420</strong> — Lab Fees lab</li>
+    <li><strong>7700</strong> — Brian’s lockup</li>
+    <li><strong>2008</strong> — Delights safe</li>
+    <li><strong>2314</strong> — Alien bunker</li>
+    <li><strong>120113</strong> — Stallion bulletproof garage</li>
+    <li><strong>360782</strong> — Applesauce Bobcat / Red Apple Orchard</li>
+    <li>President Russo bunkers — multiple codes (check messages / notes; tank inside one)</li>
+  </ul>
+  <p>Many more random or clue-based codes exist in hideouts and properties. Always search for notes near keypads.</p>
+</section>
+
+
+<div class="tab-content" id="tab-gallery"><section id="car-gallery" style="grid-column:1/-1;">
+  <h2>Rare Cars Gallery</h2>
+  <p>Screenshots and official-style images of standout rare vehicles. Click pins on the map for exact locations and how-to steps. Images are community/official captures of the unique variants.</p>
+  <div class="gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px;">
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/royal-ruby-emerus.jpg" alt="Royal Ruby Emerus" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Royal Ruby Emerus</strong><br>Red/black Progen hypercar at Vespucci Mansion garage. No tracker. Register ~$29,900.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/gold-rush-tempesta.jpg" alt="Gold Rush Tempesta" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Gold Rush Tempesta</strong><br>Chrome-gold Pegassi Tempesta near Cirque de Cuisine / Crimson Palms. Key Cloner + advanced tracker.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/penumbra-ff-green.jpg" alt="Paul Walker Penumbra FF rear" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Paul Walker Penumbra FF</strong><br>Green Fast & Furious tribute (HAD YOU plate) in Vespucci Island villa garage. No tracker. Register ~$6,750.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/penumbra-ff-side.jpg" alt="Penumbra FF side view" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Penumbra FF (side)</strong><br>Lime-green with blue graphics, big wing, black hood. Early free-roam grab. Disable alarm first.</figcaption>
+    </figure>
+  
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/andrew-node-thrax.jpg" alt="Andrew Node Thrax" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Andrew Node’s Thrax</strong><br>Blue/black Truffade, Speed 9.2. Starfish Island mansion after No Flusher tags (code 8554013). No tracker. Register ~$70k.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/purple-drank-emerus.jpg" alt="Purple Drank Emerus" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Purple Drank Emerus</strong><br>Pearlescent purple Progen at Chatfield Storage, Waxman Island. Clear the op. No tracker. Register ~$29,900.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/devils-rope-gauntlet.jpg" alt="Devil’s Rope Gauntlet" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Devil’s Rope Gauntlet</strong><br>Bulletproof muscle (Speed 8.3). Hog Stars garage, Ambrosia. Enter via roof hatch. No tracker.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/black-widow-emerus.jpg" alt="Black Widow Emerus" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Black Widow Emerus</strong><br>Black Progen with white graphics. Yellow SCOOP container, Port of Vice City. Needs Cut-Off Tool. No tracker.</figcaption>
+    </figure>
+
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/pegassi-infernus.jpg" alt="Pegassi Infernus '96" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Pegassi Infernus '96</strong><br>Level 7 of Crosstown Police Station parking garage. Code 5270 or follow officer. Randy wishlist car. Register ~$15,600.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/pegassi-vitello.jpg" alt="Pegassi Vitello" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Pegassi Vitello</strong><br>Right-hand garage of villa on Flamingo Parkway, Waning Sands. Watch for dog. Randy wishlist. Fast but fragile.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/thrax-blue.jpg" alt="Andrew Node Thrax blue" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Andrew Node’s Thrax (Blue)</strong><br>Fastest car (Speed 9.2–9.3). Starfish Island mansion garage after scanning 10 No Flusher tags. No tracker. ~$70k to register.</figcaption>
+    </figure>
+    <figure style="background:#14171f;border-radius:12px;overflow:hidden;border:1px solid #222;">
+      <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" data-orig="images/gold-rush-tempesta.jpg" alt="Gold Rush Tempesta alt" style="width:100%;height:180px;object-fit:cover;">
+      <figcaption style="padding:12px;font-size:14px;color:#ccc;"><strong>Gold Rush Tempesta (alt view)</strong><br>Chrome gold Pegassi. Cirque de Cuisine / Crimson Palms upper deck. Requires Key Cloner + advanced tracker.</figcaption>
+    </figure>
+  </div>
+  <p style="margin-top:12px;font-size:13px;color:#888;">More images coming as community screenshots stabilize. Always cross-check with live in-game scans. Pins on the map are approximate.</p>
+</section></div>
+
+<section id="special-vehicles">
+  <h2>Special & Rare Vehicles</h2>
+  <ul>
+    <li><strong>Rhino Tank</strong> — Mile Zero Air Station or President Russo bunker.</li>
+    <li><strong>P-996 Lazer / Fighter Jet</strong> — Mile Zero Air Station (high wanted risk).</li>
+    <li><strong>Bulletproof cars</strong> — Several keepable ones (e.g. Stallion behind code 120113). Check weak spots.</li>
+    <li><strong>Dom Toretto-style muscle</strong> — Hidden garage in Capri.</li>
+    <li><strong>Applesauce Bobcat</strong> — Unique 1955 pickup, code 360782 at Red Apple Orchard.</li>
+    <li>Many more unique/no-tracker cars in containers, garages, and story rewards. Register them at the DMV to keep permanently.</li>
+  </ul>
+</section>
+
+<section id="scarface">
+  <h2>Scarface Easter Egg</h2>
+  <p>Ocean Beach / Sunlite Motel area. Only active noon–1pm.</p>
+  <ol>
+    <li>Trigger the scene between noon and 1pm.</li>
+    <li>Grab the Little Friend W-10 (chainsaw-style).</li>
+    <li>Related: Albany Cereza Manana and red Hawaiian shirt on Waxman Island.</li>
+  </ol>
+</section>
+
+<section id="100percent">
+  <h2>100% Completion Overview</h2>
+  <ul>
+    <li>Collectible cards: 15 of 18 full sets (480 total cards)</li>
+    <li>Cocaine flamingos: 100 of 125</li>
+    <li>WAiNK scans: 100+</li>
+    <li>Underwater discoveries: all 33</li>
+    <li>Kenton’s treasures: 5 of 7 sets</li>
+    <li>Magazines/books/swaps: 30 of 34</li>
+    <li>Meditations: 15 of 18</li>
+    <li>Styles: 70 of 79</li>
+    <li>Base vehicles scanned: 200 of 277</li>
+    <li>Standard weapons: 50 of 66</li>
+    <li>Animals studied: 100 of 255</li>
+    <li>All story missions, Strangers & Freaks, side content, and remaining checklist items</li>
+  </ul>
+  <p>Check the in-game Progress app for exact tracking. Watch for missables before major story points.</p>
+</section>
+
+<section id="money">
+  <h2>Best Money Methods</h2>
+  <ul>
+    <li>Sell cocaine from flamingos and gang ops to Tyrone (La Perle) — best rates from Chapter 3+.</li>
+    <li>Complete gang operations (39 total) for narcotics, jewelry, watches.</li>
+    <li>Bank heists and property robberies.</li>
+    <li>Sell unique/registered cars and loot from safes/containers.</li>
+    <li>Strangers & Freaks and side missions.</li>
+    <li>Register and sell high-value unique vehicles carefully (some are better kept).</li>
+  </ul>
+</section>
+
+
+<section id="bank-stealth" style="grid-column:1/-1;">
+  <h2>Stealth Bank Robberies — How to Rob Banks Secretly</h2>
+  <p>Rob banks with minimal or no wanted level using preparation, Focus, Snap Gun, suppressors, and disguise changes. Full vault jobs unlock late Chapter 4.</p>
+  <details open>
+    <summary>Core Stealth Method (No / Low Wanted)</summary>
+    <div>
+      <ol>
+        <li><strong>Unlocks:</strong> Small banks after Chapter 3 “Credit Check” (gives Dye Pack Jammer). Large vaults after Chapter 4 “That’s Where the Money Is…” (Yasmani mission post-VCIA Takedown).</li>
+        <li><strong>Prep:</strong> Park getaway car near back/side entrance or multi-story parking garage. Have a throwaway outfit (steal from clothing store mannequin) in the trunk. Wear a mask + suppressor on pistol/SMG.</li>
+        <li><strong>Scout:</strong> Use Focus (L3+R3 / LS+RS) to highlight cameras (cloud ones especially), alarm panels, guards, safe codes/notes, and doors. Shoot exterior cameras with suppressor before entering.</li>
+        <li><strong>Entry:</strong> Use Snap Gun on back or side door (quiet). Avoid main entrance and long guns that alert staff.</li>
+        <li><strong>Inside:</strong> Disable alarm panel first if present. Take staff down non-lethally if possible. Find safe code on sticky note or by threatening a clerk. Loot drawers and safe quietly.</li>
+        <li><strong>Vault (big banks):</strong> Tail an armored/security van to the bank (or buy tip from Yasmani). Vault only opens briefly while the guard delivers the case — slip in behind him. Alarm triggers on vault entry, so loot fast then exit. Partner helps carry bags.</li>
+        <li><strong>Escape:</strong> Change outfit / remove mask immediately. Drive into parking garage or use alleys. Lose cops before fencing marked bills to Yasmani or Tyrone.</li>
+      </ol>
+      
+      <p><strong>Key Locations (approx on map):</strong> Shorefront Ocean Beach (best stealth + garage), Lombank Downtown & Ocean Beach (highest vault payouts $135k–$205k), Fleeca Downtown / Ocean Beach / VCIA. Pins are approximate — use in-game map for exact spots. Tail security vans or buy tips from Yasmani after the unlock mission.</p>
+<p><strong>Tips:</strong> Shorefront Ocean Beach and some Fleeca/Lombank branches are popular for easy side-door access + nearby garages. Vault takes can reach $65k–$205k. Always save before attempting.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Best Banks & Payouts</summary>
+    <div>
+      <ul>
+        <li>Small banks (14 total): $5k–$45k (drawer + safe). Best: Lombank Bayside/Ocean Beach, Druthers State Bank.</li>
+        <li>Large vaults (8 total): $65k–$205k. Top: Lombank Downtown & Ocean Beach.</li>
+        <li>Also rob armored trucks separately with sticky bombs on rear doors.</li>
+      </ul>
+      <p>Video guides: Search YouTube for “GTA 6 stealth bank robbery IGN” or “no wanted bank GTA 6”.</p>
+    </div>
+  </details>
+</section>
+
+<section id="missables">
+  <h2>Points of No Return & Missables</h2>
+  <p>Major story gates (e.g. Tourist Trap, Protective Custody, and others) can lock you out of certain weapons, cars, and side content. Grab unique weapons listed earlier, any story-tied vehicles, and check side missions before advancing past key chapters. Always save before major missions.</p>
+</section>
+
+</main>
 <script>
-(function(){
-  const modal=document.getElementById('name-modal');
-  const input=document.getElementById('name-input');
-  const btn=document.getElementById('name-submit');
-  const bar=document.getElementById('welcome-bar');
-  function show(name){ bar.textContent='Welcome '+name; bar.classList.add('show'); modal.classList.add('hidden'); }
-  const saved=localStorage.getItem('gta6_guide_name');
-  if(saved) show(saved);
-  btn.onclick=()=>{ const n=input.value.trim(); if(n){ localStorage.setItem('gta6_guide_name',n); show(n); } };
-  input.onkeydown=e=>{ if(e.key==='Enter') btn.click(); };
-  bar.onclick=()=>{ input.value=saved||''; modal.classList.remove('hidden'); bar.classList.remove('show'); };
-  document.querySelectorAll('.tab-btn').forEach(b=>{
-    b.onclick=()=>{
-      document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active');
-      document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+let scale=1, x=0, y=0, dragging=false, sx, sy;
+const wrap=document.getElementById('mapWrap'), inner=document.getElementById('mapInner'), panel=document.getElementById('infoPanel');
+function upd(){ inner.style.transform=`translate(${x}px,${y}px) scale(${scale})`; }
+wrap.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const r=wrap.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  const d=e.deltaY>0?0.88:1.12, ns=Math.min(Math.max(0.3,scale*d),5);
+  x=mx-(mx-x)*(ns/scale); y=my-(my-y)*(ns/scale); scale=ns; upd();
+});
+wrap.addEventListener('mousedown', e=>{ dragging=true; sx=e.clientX-x; sy=e.clientY-y; });
+window.addEventListener('mousemove', e=>{ if(!dragging)return; x=e.clientX-sx; y=e.clientY-sy; upd(); });
+window.addEventListener('mouseup', ()=>dragging=false);
+let ld=0;
+wrap.addEventListener('touchstart', e=>{
+  if(e.touches.length===1){ dragging=true; sx=e.touches[0].clientX-x; sy=e.touches[0].clientY-y; }
+  if(e.touches.length===2) ld=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+}, {passive:false});
+wrap.addEventListener('touchmove', e=>{
+  e.preventDefault();
+  if(e.touches.length===1 && dragging){ x=e.touches[0].clientX-sx; y=e.touches[0].clientY-sy; upd(); }
+  if(e.touches.length===2){
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
+    scale=Math.min(Math.max(0.3, scale*(d/ld)),5); ld=d; upd();
+  }
+}, {passive:false});
+wrap.addEventListener('touchend', ()=>dragging=false);
+
+document.querySelectorAll('.pin').forEach(p=>{
+  p.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    panel.innerHTML=`<button class="close-panel" id="closePanel" title="Close">×</button><h3>${p.dataset.title}</h3><p>${p.dataset.info}</p>`;
+    // Scroll panel into view on mobile
+    if (window.innerWidth < 1100) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Re-bind close
+    const closeBtn = document.getElementById('closePanel');
+    if (closeBtn) closeBtn.onclick = () => {
+      panel.innerHTML = '<button class="close-panel" id="closePanel" title="Close">×</button><h3>Pin Details</h3><div class="placeholder">Click any map pin for full info.</div>';
     };
   });
-  document.querySelectorAll('.pin').forEach(p=>{
-    p.onclick=()=>{ document.getElementById('infoPanel').innerHTML='<h3>'+p.dataset.title+'</h3><p>'+p.dataset.info+'</p>'; };
+});
+
+document.querySelectorAll('.controls button[data-f]').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.f;
+    document.querySelectorAll('.pin').forEach(p=>p.style.display=(f==='all'||p.dataset.type===f)?'block':'none');
+  };
+});
+document.getElementById('resetBtn').onclick=()=>{ scale=1; x=0; y=0; upd(); };
+
+document.getElementById('search').addEventListener('input', e=>{
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll('details, tr, li, .pin, section').forEach(el=>{
+    const t=(el.textContent||'').toLowerCase();
+    if(el.tagName==='SECTION' && el.id) return;
+    el.style.opacity = (!q || t.includes(q)) ? '1' : '0.3';
+  });
+});
+
+// Zoom buttons
+document.getElementById('zoomIn').onclick = () => { scale = Math.min(5, scale * 1.25); upd(); };
+document.getElementById('zoomOut').onclick = () => { scale = Math.max(0.3, scale * 0.8); upd(); };
+
+// Close panel
+document.getElementById('closePanel').onclick = () => {
+  panel.innerHTML = '<button class="close-panel" id="closePanel" title="Close">×</button><h3>Pin Details</h3><div class="placeholder">Click any map pin for full info.</div>';
+  document.getElementById('closePanel').onclick = arguments.callee;
+};
+
+// Better search: highlight + scroll to first match
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  let firstMatch = null;
+  document.querySelectorAll('details, tr, li, .pin, section h2, section p').forEach(el => {
+    const t = (el.textContent || '').toLowerCase();
+    const match = !q || t.includes(q);
+    el.style.opacity = match ? '1' : '0.25';
+    el.style.outline = (q && match && el.tagName !== 'SECTION') ? '1px solid var(--accent)' : '';
+    if (q && match && !firstMatch && el.offsetParent) firstMatch = el;
+  });
+  if (firstMatch && q.length > 2) {
+    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+// Back to top
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+backBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+// Keyboard: / focuses search
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+});
+
+upd();
+</script>
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+<script>
+(function(){
+  const modal = document.getElementById('name-modal');
+  const input = document.getElementById('name-input');
+  const btn = document.getElementById('name-submit');
+  const bar = document.getElementById('welcome-bar');
+
+  function showWelcome(name) {
+    bar.textContent = 'Welcome ' + name;
+    bar.classList.add('show');
+    modal.classList.add('hidden');
+  }
+
+  function saveAndShow(name) {
+    if (!name || !name.trim()) return;
+    name = name.trim().slice(0, 20);
+    localStorage.setItem('gta6_guide_name', name);
+    showWelcome(name);
+  }
+
+  // Check if already saved
+  const saved = localStorage.getItem('gta6_guide_name');
+  if (saved) {
+    showWelcome(saved);
+  } else {
+    // Focus input
+    setTimeout(() => input.focus(), 100);
+  }
+
+  btn.addEventListener('click', () => saveAndShow(input.value));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') saveAndShow(input.value);
+  });
+
+
+
+  // Click welcome bar to change name
+  bar.addEventListener('click', () => {
+    const current = localStorage.getItem('gta6_guide_name') || '';
+    input.value = current;
+    modal.classList.remove('hidden');
+    bar.classList.remove('show');
+    setTimeout(() => input.focus(), 50);
   });
 })();
 </script>
+
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
 </body>
 </html>

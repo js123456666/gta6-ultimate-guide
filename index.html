@@ -488,18 +488,29 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 }
 
 </style>
-<style>.hunter-link{display:block;margin:12px auto;padding:12px 16px;background:#00c9b7;color:#081216;font-weight:800;border-radius:10px;text-decoration:none;width:max-content;max-width:95%}.hunter-link:hover{background:#5eead4}</style></head>
+<style>.hunter-link{display:block;margin:12px auto;padding:12px 16px;background:#00c9b7;color:#081216;font-weight:800;border-radius:10px;text-decoration:none;width:max-content;max-width:95%}.hunter-link:hover{background:#5eead4}</style><style>
+:root{--accent:#38e0c9;--accent-2:#ff5678;--surface:#111721;--surface-2:#192230;--border:#2a3545}
+body{background:radial-gradient(ellipse at 90% 0,#142c36 0,transparent 38%),#0b0d12}
+header{position:relative;top:auto;background:transparent;border:0;box-shadow:none;padding:32px 16px 16px}
+header h1{font-size:clamp(2rem,7vw,4.5rem);line-height:1;letter-spacing:-.05em}
+header .sub{max-width:620px;margin:12px auto;color:#a9b8c9}
+nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;backdrop-filter:blur(16px);justify-content:flex-start;flex-wrap:nowrap;overflow:auto;margin:0;padding:12px max(12px,calc((100vw - 1450px)/2));scrollbar-width:none;border-block:1px solid var(--border)}
+.tab-btn{white-space:nowrap;min-height:44px}.search-wrap{margin:12px auto 0}.hunter-link{display:none}
+.hub{max-width:1450px;margin:0 auto;padding:18px 16px}.hub-kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.hero{padding:clamp(22px,5vw,55px);border:1px solid #344858;border-radius:24px;background:radial-gradient(ellipse at 90% 100%,#164650 0,transparent 55%),linear-gradient(135deg,#131c29,#10141d);position:relative;overflow:hidden}
+.hero h2{display:block;border:0;padding:0;font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;max-width:700px;margin:12px 0}.hero p{max-width:620px;color:#b7c5d4;margin:12px 0 20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hub-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid #455469;border-radius:12px;color:white;background:#182331;text-decoration:none;font-weight:700;cursor:pointer;font:inherit}.hub-action.primary{background:var(--accent);color:#071615;border-color:var(--accent)}.hub-action:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 28px}.hub-card{padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--surface);text-align:left;color:inherit;cursor:pointer;transition:transform .2s,border-color .2s;min-height:150px;display:flex;flex-direction:column;gap:8px;font:inherit}.hub-card:hover{transform:translateY(-3px);border-color:var(--accent)}.hub-card strong{font-size:19px}.hub-card small{color:#a8b5c7;line-height:1.5}.hub-card span:last-child{margin-top:auto;color:var(--accent);font-weight:700}.hub-card .glyph{font-size:24px}
+.hub-title{margin:25px 0 8px;font-size:24px}.hub-note{padding:14px;border-left:3px solid #ffbe63;background:#211e1a;border-radius:8px;color:#f5d8ad;font-size:13px;margin:14px 0}.quick-start{display:none}main{padding-top:12px}.tab-content section{scroll-margin-top:100px}
+.search-wrap{position:relative}.search-results{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;background:#121a26;border:1px solid #344255;border-radius:14px;z-index:500;text-align:left;max-height:55vh;overflow:auto;box-shadow:0 15px 40px #000a}.search-results.show{display:block}.search-results button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2a3545;color:white;padding:12px;cursor:pointer;font:inherit}.search-results button:hover{background:#243344}.search-results small{display:block;color:#9cb0c8}.search-results p{padding:12px;color:#aab8ca}
+#name-modal,#welcome-bar{display:none!important}.info-panel{scroll-margin-top:100px}.map-wrapper{touch-action:none}.pin{min-width:20px;min-height:20px}.pin:focus-visible{outline:3px solid white}.map-inner img{max-width:none}.map-inner{width:1300px}.map-inner img{width:100%}
+@media(max-width:700px){header{padding-top:24px}.hub-grid{grid-template-columns:1fr 1fr}.hub-card{min-height:140px;padding:14px}.hub-card strong{font-size:16px}.hero{border-radius:18px}.hub{padding:12px}.tabs{gap:6px}.map-wrapper{min-height:420px}.back-to-top{bottom:16px;right:16px}}
+@media(max-width:360px){.hub-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
 <body>
 
-<div id="name-modal">
-  <div id="name-box">
-    <h2>GTA 6 Ultimate Guide</h2>
-    <p>Enter your name to personalize the guide</p>
-    <input type="text" id="name-input" placeholder="Your name..." maxlength="20" autofocus>
-    <button id="name-submit">Enter</button>
-  </div>
-</div>
-<div id="welcome-bar"></div>
+
 
 <header>
   <h1>GTA 6 Ultimate Guide</h1>
@@ -520,7 +531,8 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
   </nav>
 
 <div class="tabs">
-  <button class="tab-btn active" data-tab="map">Map</button>
+  <button class="tab-btn active" data-tab="home">Home</button>
+  <button class="tab-btn" data-tab="map">Map</button>
   <button class="tab-btn" data-tab="cars">Cars</button>
   <button class="tab-btn" data-tab="gallery">Gallery</button>
   <button class="tab-btn" data-tab="easter">Easter Eggs</button>
@@ -528,7 +540,7 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
   <button class="tab-btn" data-tab="more">More</button>
 </div>
 
-  <div class="search-wrap"><input id="search" placeholder="Search anything..."></div>
+  <div class="search-wrap"><input id="search" type="search" autocomplete="off" aria-label="Search guide" placeholder="Find cars, missions, weapons, secrets…"><div class="search-results" id="hub-results" role="region" aria-label="Search results"></div></div>
 <a class="hunter-link" href="secret-vehicle-hunter.html">NEW · Secret Vehicle Hunter — 10 evidence-led guides →</a></header>
 
 <section class="quick-start">
@@ -542,6 +554,20 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
   </ul>
 </section>
 <main>
+<div class="tab-content active" id="tab-home"><div class="hub">
+<section class="hero"><div class="hub-kicker">Leonida / Story Mode / Unofficial companion</div><h2>Explore more. Miss less.</h2><p>Your GTA VI guide for hidden vehicles, map locations, missions, collectibles and everything worth finding. Start with a category below or search the whole guide.</p><div class="hero-actions"><a class="hub-action primary" href="secret-vehicle-hunter.html">Explore Secret Vehicle Hunter →</a><button class="hub-action" data-go="map">Open interactive map</button></div></section>
+<div class="hub-note"><b>Accuracy notice:</b> Legacy guide entries and map pins may be approximate or unverified. The Secret Vehicle Hunter separates documented reports from confirmed findings. Always check the evidence before travelling.</div>
+<h2 class="hub-title">Explore the guide</h2><div class="hub-grid">
+<button class="hub-card" data-go="map"><span class="glyph">⌖</span><strong>Interactive map</strong><small>Explore locations, filter categories and inspect existing pins.</small><span>Open map →</span></button>
+<a class="hub-card" href="secret-vehicle-hunter.html"><span class="glyph">◆</span><strong>Secret vehicle hunter</strong><small>Evidence-led location cards, spawn conditions and collection tracker.</small><span>Hunt vehicles →</span></a>
+<button class="hub-card" data-go="cars"><span class="glyph">▰</span><strong>Cars & Randy's list</strong><small>Rare vehicles, wishlist locations and collection tips.</small><span>Browse cars →</span></button>
+<button class="hub-card" data-go="gallery"><span class="glyph">▦</span><strong>Vehicle gallery</strong><small>Compare existing vehicle entries and special rides.</small><span>View gallery →</span></button>
+<button class="hub-card" data-go="easter"><span class="glyph">✦</span><strong>Easter eggs & secrets</strong><small>Explore mysteries, references and unusual encounters.</small><span>Find secrets →</span></button>
+<button class="hub-card" data-go="weapons"><span class="glyph">⌁</span><strong>Weapons</strong><small>Browse weapon locations and missable equipment notes.</small><span>Open arsenal →</span></button>
+<button class="hub-card" data-go="more"><span class="glyph">☰</span><strong>More guides</strong><small>Money, cheats, codes, collectibles and additional secrets.</small><span>Explore more →</span></button>
+<button class="hub-card" data-section="100percent"><span class="glyph">✓</span><strong>100% completion</strong><small>Open the existing completion checklist and guide.</small><span>View checklist →</span></button>
+<button class="hub-card" data-section="missables"><span class="glyph">!</span><strong>Missable content</strong><small>Review existing warnings before advancing the story.</small><span>Check missables →</span></button>
+</div></div></div>
 <div class="tab-content active" id="tab-map"><div class="map-col" id="map">
   <div class="controls">
     <button class="active" data-f="all">All</button>
@@ -1358,171 +1384,43 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 
 </main>
 <script>
-let scale=1, x=0, y=0, dragging=false, sx, sy;
-const wrap=document.getElementById('mapWrap'), inner=document.getElementById('mapInner'), panel=document.getElementById('infoPanel');
-function upd(){ inner.style.transform=`translate(${x}px,${y}px) scale(${scale})`; }
-wrap.addEventListener('wheel', e=>{
-  e.preventDefault();
-  const r=wrap.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
-  const d=e.deltaY>0?0.88:1.12, ns=Math.min(Math.max(0.3,scale*d),5);
-  x=mx-(mx-x)*(ns/scale); y=my-(my-y)*(ns/scale); scale=ns; upd();
-});
-wrap.addEventListener('mousedown', e=>{ dragging=true; sx=e.clientX-x; sy=e.clientY-y; });
-window.addEventListener('mousemove', e=>{ if(!dragging)return; x=e.clientX-sx; y=e.clientY-sy; upd(); });
-window.addEventListener('mouseup', ()=>dragging=false);
-let ld=0;
-wrap.addEventListener('touchstart', e=>{
-  if(e.touches.length===1){ dragging=true; sx=e.touches[0].clientX-x; sy=e.touches[0].clientY-y; }
-  if(e.touches.length===2) ld=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-}, {passive:false});
-wrap.addEventListener('touchmove', e=>{
-  e.preventDefault();
-  if(e.touches.length===1 && dragging){ x=e.touches[0].clientX-sx; y=e.touches[0].clientY-sy; upd(); }
-  if(e.touches.length===2){
-    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY);
-    scale=Math.min(Math.max(0.3, scale*(d/ld)),5); ld=d; upd();
-  }
-}, {passive:false});
-wrap.addEventListener('touchend', ()=>dragging=false);
-
-document.querySelectorAll('.pin').forEach(p=>{
-  p.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    panel.innerHTML=`<button class="close-panel" id="closePanel" title="Close">×</button><h3>${p.dataset.title}</h3><p>${p.dataset.info}</p>`;
-    // Scroll panel into view on mobile
-    if (window.innerWidth < 1100) {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    // Re-bind close
-    const closeBtn = document.getElementById('closePanel');
-    if (closeBtn) closeBtn.onclick = () => {
-      panel.innerHTML = '<button class="close-panel" id="closePanel" title="Close">×</button><h3>Pin Details</h3><div class="placeholder">Click any map pin for full info.</div>';
-    };
-  });
-});
-
-document.querySelectorAll('.controls button[data-f]').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('.controls button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const f=btn.dataset.f;
-    document.querySelectorAll('.pin').forEach(p=>p.style.display=(f==='all'||p.dataset.type===f)?'block':'none');
-  };
-});
-document.getElementById('resetBtn').onclick=()=>{ scale=1; x=0; y=0; upd(); };
-
-document.getElementById('search').addEventListener('input', e=>{
-  const q=e.target.value.toLowerCase();
-  document.querySelectorAll('details, tr, li, .pin, section').forEach(el=>{
-    const t=(el.textContent||'').toLowerCase();
-    if(el.tagName==='SECTION' && el.id) return;
-    el.style.opacity = (!q || t.includes(q)) ? '1' : '0.3';
-  });
-});
-
-// Zoom buttons
-document.getElementById('zoomIn').onclick = () => { scale = Math.min(5, scale * 1.25); upd(); };
-document.getElementById('zoomOut').onclick = () => { scale = Math.max(0.3, scale * 0.8); upd(); };
-
-// Close panel
-document.getElementById('closePanel').onclick = () => {
-  panel.innerHTML = '<button class="close-panel" id="closePanel" title="Close">×</button><h3>Pin Details</h3><div class="placeholder">Click any map pin for full info.</div>';
-  document.getElementById('closePanel').onclick = arguments.callee;
-};
-
-// Better search: highlight + scroll to first match
-const searchInput = document.getElementById('search');
-searchInput.addEventListener('input', e => {
-  const q = e.target.value.toLowerCase().trim();
-  let firstMatch = null;
-  document.querySelectorAll('details, tr, li, .pin, section h2, section p').forEach(el => {
-    const t = (el.textContent || '').toLowerCase();
-    const match = !q || t.includes(q);
-    el.style.opacity = match ? '1' : '0.25';
-    el.style.outline = (q && match && el.tagName !== 'SECTION') ? '1px solid var(--accent)' : '';
-    if (q && match && !firstMatch && el.offsetParent) firstMatch = el;
-  });
-  if (firstMatch && q.length > 2) {
-    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-});
-
-// Back to top
-const backBtn = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-  backBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
-});
-backBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-// Keyboard: / focuses search
-document.addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-    e.preventDefault();
-    searchInput.focus();
-  }
-});
-
-upd();
+let scale=1,x=0,y=0,dragging=false,sx=0,sy=0,filter='all';
+const wrap=document.getElementById('mapWrap'),inner=document.getElementById('mapInner'),panel=document.getElementById('infoPanel');
+function upd(){inner.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'}
+function zoom(f,mx=wrap.clientWidth/2,my=wrap.clientHeight/2){const ns=Math.min(5,Math.max(.3,scale*f));x=mx-(mx-x)*ns/scale;y=my-(my-y)*ns/scale;scale=ns;upd()}
+function reset(){scale=Math.min(1,Math.max(.3,(wrap.clientWidth-20)/1300));x=10;y=10;upd()}
+wrap.addEventListener('wheel',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();zoom(e.deltaY>0?.88:1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let lastDist=0;
+wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.pin'))return;if(e.pointerType==='touch')return;dragging=true;sx=e.clientX-x;sy=e.clientY-y;wrap.setPointerCapture(e.pointerId)});
+wrap.addEventListener('pointermove',e=>{if(!dragging)return;x=e.clientX-sx;y=e.clientY-sy;upd()});
+wrap.addEventListener('pointerup',()=>dragging=false);wrap.addEventListener('pointercancel',()=>dragging=false);
+wrap.addEventListener('touchstart',e=>{if(e.target.closest('.pin'))return;if(e.touches.length===1){dragging=true;sx=e.touches[0].clientX-x;sy=e.touches[0].clientY-y}if(e.touches.length===2){dragging=false;lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}},{passive:true});
+wrap.addEventListener('touchmove',e=>{if(e.target.closest('.pin'))return;e.preventDefault();if(e.touches.length===1&&dragging){x=e.touches[0].clientX-sx;y=e.touches[0].clientY-sy;upd()}if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);const r=wrap.getBoundingClientRect();if(lastDist)zoom(d/lastDist,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top);lastDist=d}},{passive:false});
+wrap.addEventListener('touchend',e=>{dragging=false;lastDist=0;if(e.touches.length===1){dragging=true;sx=e.touches[0].clientX-x;sy=e.touches[0].clientY-y}});
+function closePanel(){panel.innerHTML='<button class="close-panel" id="closePanel" title="Close" aria-label="Close details">×</button><h3>Pin Details</h3><div class="placeholder">Select a map pin for details.</div>';document.getElementById('closePanel').onclick=closePanel}
+closePanel();
+document.querySelectorAll('.pin').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label',p.dataset.title);function openPin(e){e.stopPropagation();closePanel();const h=document.createElement('h3');h.textContent=p.dataset.title;const t=document.createElement('p');t.textContent=p.dataset.info;const note=document.createElement('p');note.className='hub-note';note.textContent='Legacy map pin: approximate / not independently verified.';panel.append(h,t,note);if(innerWidth<1100)panel.scrollIntoView({behavior:'smooth',block:'nearest'})}p.addEventListener('click',openPin);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPin(e)}})});
+document.querySelectorAll('.controls button[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.controls button[data-f]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pin').forEach(p=>p.style.display=filter==='all'||p.dataset.type===filter?'block':'none')});
+document.getElementById('resetBtn').onclick=reset;document.getElementById('zoomIn').onclick=()=>zoom(1.25);document.getElementById('zoomOut').onclick=()=>zoom(.8);
+const backBtn=document.getElementById('backToTop');window.addEventListener('scroll',()=>backBtn.style.display=scrollY>400?'block':'none');backBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(reset);
 </script>
 <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
 
-<script>
-(function(){
-  const modal = document.getElementById('name-modal');
-  const input = document.getElementById('name-input');
-  const btn = document.getElementById('name-submit');
-  const bar = document.getElementById('welcome-bar');
 
-  function showWelcome(name) {
-    bar.textContent = 'Welcome ' + name;
-    bar.classList.add('show');
-    modal.classList.add('hidden');
-  }
-
-  function saveAndShow(name) {
-    if (!name || !name.trim()) return;
-    name = name.trim().slice(0, 20);
-    localStorage.setItem('gta6_guide_name', name);
-    showWelcome(name);
-  }
-
-  // Check if already saved
-  const saved = localStorage.getItem('gta6_guide_name');
-  if (saved) {
-    showWelcome(saved);
-  } else {
-    // Focus input
-    setTimeout(() => input.focus(), 100);
-  }
-
-  btn.addEventListener('click', () => saveAndShow(input.value));
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') saveAndShow(input.value);
-  });
-
-
-
-  // Click welcome bar to change name
-  bar.addEventListener('click', () => {
-    const current = localStorage.getItem('gta6_guide_name') || '';
-    input.value = current;
-    modal.classList.remove('hidden');
-    bar.classList.remove('show');
-    setTimeout(() => input.focus(), 50);
-  });
-})();
-</script>
 
 
 <script>
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
-});
+const tabs=[...document.querySelectorAll('.tab-btn')],contents=[...document.querySelectorAll('.tab-content')],searchInput=document.getElementById('search'),results=document.getElementById('hub-results');
+function activate(id,update=true){if(!document.getElementById('tab-'+id))id='home';tabs.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});contents.forEach(c=>c.classList.toggle('active',c.id==='tab-'+id));if(update)history.replaceState(null,'','#'+id);if(id==='map')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+function navigate(id){const target=document.getElementById(id);const parent=target&&target.closest('.tab-content');activate(parent?parent.id.slice(4):id);if(target&&parent)target.scrollIntoView({behavior:'smooth',block:'start'})}
+tabs.forEach(b=>b.onclick=()=>{activate(b.dataset.tab);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{activate(b.dataset.go);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>navigate(b.dataset.section));
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{const id=a.hash.slice(1);if(document.getElementById(id)){e.preventDefault();navigate(id)}});
+function initial(){const id=location.hash.slice(1);if(id)navigate(id);else activate('home',false)}
+initial();window.addEventListener('hashchange',initial);
+function buildSearch(){results.replaceChildren();const q=searchInput.value.toLowerCase().trim();if(!q){results.classList.remove('show');return}let found=[];document.querySelectorAll('.tab-content:not(#tab-home) section[id]').forEach(sec=>{const h=sec.querySelector('h2');if(h&&h.textContent.toLowerCase().includes(q))found.push({name:h.textContent,sub:'Guide section',id:sec.id});sec.querySelectorAll('details').forEach((d,i)=>{const sum=d.querySelector('summary');if(sum&&d.textContent.toLowerCase().includes(q)){if(!d.id)d.id='search-entry-'+sec.id+'-'+i;found.push({name:sum.textContent,sub:h?h.textContent:'Guide',id:d.id,detail:true})}});sec.querySelectorAll('tr').forEach((tr,i)=>{if(tr.textContent.toLowerCase().includes(q)){if(!tr.id)tr.id='search-row-'+sec.id+'-'+i;found.push({name:tr.cells[0]?.textContent||tr.textContent.slice(0,60),sub:h?h.textContent:'Guide',id:tr.id})}})});document.querySelectorAll('.pin').forEach(p=>{if((p.dataset.title+' '+p.dataset.info).toLowerCase().includes(q))found.push({name:p.dataset.title,sub:'Approximate map pin',pin:p})});found=found.slice(0,20);if(!found.length){const p=document.createElement('p');p.textContent='No matches. Try another name or location.';results.append(p)}found.forEach(item=>{const b=document.createElement('button');const strong=document.createElement('strong');strong.textContent=item.name;const small=document.createElement('small');small.textContent=item.sub;b.append(strong,small);b.onclick=()=>{results.classList.remove('show');if(item.pin){activate('map');item.pin.click()}else{navigate(item.id);if(item.detail)document.getElementById(item.id).open=true}};results.append(b)});results.classList.add('show')}
+searchInput.addEventListener('input',buildSearch);searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){results.classList.remove('show');searchInput.blur()}});document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))results.classList.remove('show')});document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();searchInput.focus()}});
 </script>
 
 </body>

@@ -27,16 +27,10 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const vm = require('node:vm');
+          const path = require('node:path');
 
-          const pages = [
-            'index.html',
-            'story-tracker.html',
-            'completion-tracker.html',
-            'secret-vehicle-hunter.html',
-            'easter-egg-hunter.html',
-            'guide-planner.html',
-            'evidence-guide.html'
-          ];
+          const walk = dir => fs.readdirSync(dir,{withFileTypes:true}).flatMap(e => e.name.startsWith('.') ? [] : e.isDirectory() ? walk(path.join(dir,e.name)) : /\.html$/i.test(e.name) ? [path.join(dir,e.name)] : []);
+          const pages = walk('.');
           let failures = 0;
           const fail = (message) => { console.error('FAIL:', message); failures++; };
 
@@ -52,7 +46,7 @@ jobs:
               if (/^(https?:|mailto:|tel:|javascript:|data:)/i.test(href)) continue;
               const [relative, hash] = href.split('#');
               if (relative && /\.html(?:$|\?)/i.test(relative)) {
-                const pagePath = relative.split('?')[0];
+                const pagePath = path.join(path.dirname(file), relative.split('?')[0]);
                 if (!fs.existsSync(pagePath)) fail(file + ': missing linked page ' + pagePath);
               }
               if (!relative && hash && !idSet.has(decodeURIComponent(hash))) {

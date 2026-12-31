@@ -34,7 +34,8 @@ jobs:
             'completion-tracker.html',
             'secret-vehicle-hunter.html',
             'easter-egg-hunter.html',
-            'guide-planner.html'
+            'guide-planner.html',
+            'evidence-guide.html'
           ];
           let failures = 0;
           const fail = (message) => { console.error('FAIL:', message); failures++; };

@@ -13,6 +13,7 @@ https://js123456666.github.io/gta6-ultimate-guide/
 - Easter Egg Hunter with search, filters and saved discoveries
 - Story tracker covering the published five-chapter, 97-step walkthrough sequence
 - 100% completion tracker with 35 reported checklist requirements
+- Evidence guide defining source labels, exact-pin proof and how to submit corrections
 - Personal guide planner for notes and route planning
 
 ## Progress and privacy

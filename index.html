@@ -508,7 +508,8 @@ tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 .region-gallery{margin:14px 0 20px;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px}.region-gallery h2{margin:0 0 5px}.region-gallery>p{margin:0 0 14px;color:var(--muted);font-size:13px}.region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.region-tile{min-width:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface-2)}.region-tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.region-tile strong{display:block;padding:9px 10px;font-size:13px}.region-tile a{color:inherit;text-decoration:none}.region-tile a:hover strong{color:var(--accent)}
 @media(max-width:700px){.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.region-gallery{padding:12px}}
 .info-panel button:focus-visible,.pin:focus-visible{outline:3px solid #35e0c3;outline-offset:3px}.info-panel small[role="status"]{display:block;margin-top:8px}.info-panel input[aria-label="Direct link"]{width:100%;margin-top:8px;padding:8px;color:inherit;background:#121a26;border:1px solid #35e0c3}
-.install-panel{margin:16px 0;padding:14px 16px;border:1px solid #315e57;background:linear-gradient(110deg,#102820,#121a25);border-radius:14px}.install-panel strong{display:block;color:#35e0c3;font-size:15px}.install-panel p{margin:6px 0;color:#d6e5e2;font-size:13px}.install-panel small{color:#9cacbf;font-size:12px}.install-panel .install-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.install-panel button{border:1px solid #35e0c3;background:#35e0c3;color:#09211e;border-radius:9px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}.install-panel button:focus-visible{outline:3px solid white;outline-offset:2px}</style>
+.install-panel{margin:16px 0;padding:14px 16px;border:1px solid #315e57;background:linear-gradient(110deg,#102820,#121a25);border-radius:14px}.install-panel strong{display:block;color:#35e0c3;font-size:15px}.install-panel p{margin:6px 0;color:#d6e5e2;font-size:13px}.install-panel small{color:#9cacbf;font-size:12px}.install-panel .install-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.install-panel button{border:1px solid #35e0c3;background:#35e0c3;color:#09211e;border-radius:9px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}.install-panel button:focus-visible{outline:3px solid white;outline-offset:2px} .skip-link{position:fixed;top:12px;left:12px;z-index:10001;padding:12px 18px;background:#00c9b7;color:#000;border-radius:8px;font-weight:700;transform:translateY(-160%)}.skip-link:focus{transform:translateY(0)} :focus-visible{outline:3px solid #5eead4;outline-offset:3px} #main-content:focus{outline:none} @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 <style>.hunter-link{display:block;margin:12px auto;padding:12px 16px;background:#00c9b7;color:#081216;font-weight:800;border-radius:10px;text-decoration:none;width:max-content;max-width:95%}.hunter-link:hover{background:#5eead4}</style><style>
 :root{--accent:#38e0c9;--accent-2:#ff5678;--surface:#111721;--surface-2:#192230;--border:#2a3545}
 body{background:radial-gradient(ellipse at 90% 0,#142c36 0,transparent 38%),#0b0d12}
@@ -530,6 +531,7 @@ nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;ba
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style><link rel="manifest" href="./manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTA 6 Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
+<a class="skip-link" href="#main-content">Skip to guide content</a>
 
 
 
@@ -575,13 +577,13 @@ nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;ba
   <h2>How to Use This Guide</h2>
   <ul>
     <li><strong>Map:</strong> Scroll/pinch to zoom, drag to pan. Click pins for details. Use the filter buttons (Cars / Weapons / etc.).</li>
-    <li><strong>Search:</strong> Type any car, weapon, location, or secret name in the box at the top — matching items highlight.</li>
+    <li><strong>Search:</strong> Type any car, weapon, location, or secret name in the box at the top — matching results appear; select one to open its guide.</li>
     <li><strong>Sections:</strong> Jump via the nav links. Most content is in expandable cards (click the +).</li>
     <li><strong>Rare cars:</strong> Big table under Rare Cars. Scan with WAiNK in-game before stealing. No-tracker = best to keep early.</li>
-    <li><strong>Pins are approximate</strong> — use them as a starting point and cross-check with in-game community maps if needed.</li>
+    <li><strong>Legacy map pins are approximate</strong> — they are not exact spawn coordinates. Check the evidence and in-game landmarks before travelling.</li>
   </ul>
 </section>
-<main>
+<main id="main-content" tabindex="-1">
 <div class="tab-content active" id="tab-home"><div class="hub">
 <section class="hero"><div class="hub-kicker">Leonida / Story Mode / Unofficial companion</div><h2>Explore more. Miss less.</h2><p>Your GTA VI guide for hidden vehicles, map locations, missions, collectibles and everything worth finding. Start with a category below or search the whole guide.</p><div class="hero-actions"><a class="hub-action primary" href="secret-vehicle-hunter.html">Explore Secret Vehicle Hunter →</a><button class="hub-action" data-go="map">Open interactive map</button><a class="hub-action" href="story-tracker.html">Track story missions</a></div></section>
 <div class="hub-note"><b>Accuracy notice:</b> Legacy guide entries and map pins may be approximate or unverified. The Rare Vehicle Database links in-game screenshots and mapped guide entries; the wider Secret Vehicle Hunter and Easter Egg Hunter label community reports separately from confirmed details. Check source evidence before travelling. New story and 100% trackers cite their reference guides.</div><p class="muted" style="font-size:12px;margin:8px 0 16px">Guide refresh: 31 December 2026 · Unofficial fan-made companion · Progress is stored locally in your browser.</p>

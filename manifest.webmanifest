@@ -1,0 +1,19 @@
+{
+  "name": "GTA 6 Ultimate Guide",
+  "short_name": "GTA 6 Guide",
+  "description": "Unofficial Leonida companion: rare cars, maps, secrets, story and 100% tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d13",
+  "theme_color": "#35e0c3",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

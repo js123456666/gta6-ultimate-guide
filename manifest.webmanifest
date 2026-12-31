@@ -36,6 +36,11 @@
       "name": "100% completion tracker",
       "short_name": "100%",
       "url": "./completion-tracker.html"
+    },
+    {
+      "name": "Vehicle ownership guide",
+      "short_name": "Keep rare cars",
+      "url": "./vehicle-ownership-guide.html"
     }
   ]
 }

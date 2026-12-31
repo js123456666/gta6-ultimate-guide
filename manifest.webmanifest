@@ -46,6 +46,11 @@
       "name": "SCOOP container hunter",
       "short_name": "SCOOP cars",
       "url": "./scoop-container-hunter.html"
+    },
+    {
+      "name": "Garage and barn code finder",
+      "short_name": "Garage codes",
+      "url": "./garage-codes.html"
     }
   ]
 }

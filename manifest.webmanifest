@@ -15,5 +15,27 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rare vehicle database",
+      "short_name": "Rare cars",
+      "url": "./vehicle-database.html"
+    },
+    {
+      "name": "Standout set tracker",
+      "short_name": "25 sets",
+      "url": "./standout-sets.html"
+    },
+    {
+      "name": "Story mission tracker",
+      "short_name": "Story",
+      "url": "./story-tracker.html"
+    },
+    {
+      "name": "100% completion tracker",
+      "short_name": "100%",
+      "url": "./completion-tracker.html"
+    }
   ]
 }

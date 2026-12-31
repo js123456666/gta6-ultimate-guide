@@ -41,6 +41,11 @@
       "name": "Vehicle ownership guide",
       "short_name": "Keep rare cars",
       "url": "./vehicle-ownership-guide.html"
+    },
+    {
+      "name": "SCOOP container hunter",
+      "short_name": "SCOOP cars",
+      "url": "./scoop-container-hunter.html"
     }
   ]
 }

@@ -35,3 +35,7 @@ Trackers save progress in the browser on the device being used. No account or se
 - PowerPyx story walkthrough: https://www.powerpyx.com/gta-6-full-walkthrough-all-missions
 - PowerPyx 100% checklist: https://www.powerpyx.com/gta-6-100-completion-checklist-guide/
 - GTA Series Videos walkthrough: https://www.youtube.com/watch?v=OlNeESSLbvs
+
+## Home-screen and offline use
+
+The site includes a web app manifest and service worker. On iPhone, open the site in Safari and choose Share → Add to Home Screen. On supported desktop and Android browsers, use Install app. Previously opened guide pages and tracker data are cached locally; externally hosted images, maps and video still require an internet connection.

@@ -529,7 +529,7 @@ nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;ba
 @media(max-width:700px){header{padding-top:24px}.hub-grid{grid-template-columns:1fr 1fr}.hub-card{min-height:140px;padding:14px}.hub-card strong{font-size:16px}.hero{border-radius:18px}.hub{padding:12px}.tabs{gap:6px}.map-wrapper{min-height:420px}.back-to-top{bottom:16px;right:16px}}
 @media(max-width:360px){.hub-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-</style><link rel="manifest" href="./manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTA 6 Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="manifest" href="./manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTA 6 Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style id="mapAccuracyStyle">#tab-map .pin.map-hidden{display:none!important}#mapAccuracyToggle{margin:8px 0;padding:10px 14px;border:1px solid #ffbd59;background:#1b2431;color:#fff;border-radius:10px;cursor:pointer}#mapAccuracyToggle:focus-visible{outline:3px solid #70e5d9}#mapAccuracyNotice{border-left:4px solid #ffbd59;padding:12px;background:#1b2431;margin:10px 0;color:#fff}</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to guide content</a>
 
@@ -630,7 +630,7 @@ nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;ba
     </div>
 </div>
   <div class="map-wrapper" id="mapWrap">
-    <div class="map-inner" id="mapInner">
+    <div id="mapAccuracyNotice" role="note"><strong>Location accuracy: legacy overview only.</strong> The existing dots are approximate and are not verified GPS-style locations. Use them for broad orientation only, then open the <a href="secret-vehicle-hunter.html">vehicle evidence guide</a> for source links. <button id="mapAccuracyToggle" type="button" aria-pressed="false">Hide approximate dots</button></div><div class="map-inner" id="mapInner">
       <img src="https://static.beebom.com/wp-content/uploads/2026/11/GTA-6-Map-of-Leonida.jpg" alt="Leonida Map">
       <div class="pin car" style="top:45%;left:62%" data-type="car" data-title="Paul Walker Penumbra FF" data-info="Villa garage middle of Vespucci Island. Side door, disable alarm, open garage. No tracker. Register ~$6750."><div class="pin-tooltip">Paul Walker</div></div>
       <div class="pin car" style="top:48%;left:68%" data-type="car" data-title="Andrew Node Thrax" data-info="Starfish Island mansion. Scan 10 No Flusher tags, code 8554013. No tracker. Best keepable speed."><div class="pin-tooltip">Node Thrax</div></div>
@@ -1494,5 +1494,5 @@ searchInput.addEventListener('input',()=>{buildSearch();searchInput.setAttribute
 let guideInstallPrompt=null;const guideInstallButton=document.getElementById('installGuide'),guideInstallStatus=document.getElementById('installStatus');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();guideInstallPrompt=event;guideInstallButton.hidden=false});
 if(guideInstallButton)guideInstallButton.addEventListener('click',async()=>{if(!guideInstallPrompt){guideInstallStatus.textContent='On iPhone, use Safari Share → Add to Home Screen.';return}guideInstallPrompt.prompt();const choice=await guideInstallPrompt.userChoice;guideInstallStatus.textContent=choice.outcome==='accepted'?'Guide installation started.':'You can install it later from your browser menu.';guideInstallPrompt=null;guideInstallButton.hidden=true});
-</script></body>
+</script><script>(()=>{const btn=document.getElementById('mapAccuracyToggle');if(!btn)return;let hidden=false;btn.addEventListener('click',()=>{hidden=!hidden;document.querySelectorAll('#mapInner .pin').forEach(p=>p.classList.toggle('map-hidden',hidden));btn.setAttribute('aria-pressed',String(hidden));btn.textContent=hidden?'Show approximate dots':'Hide approximate dots';});})();</script></body>
 </html>

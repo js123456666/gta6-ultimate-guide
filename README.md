@@ -11,6 +11,7 @@ https://js123456666.github.io/gta6-ultimate-guide/
 - Interactive map and legacy topic guide
 - Vehicle ownership guide for WAiNK scans, trackers, registration and unique part protection
 - 25-set standalone collection tracker for all 281 reported unique vehicles
+- Standout Sets Tracker covering 25 sets and 281 reported vehicles, with progress and backups
 - Searchable rare vehicle database with eighteen vehicle field guides with reference images and annotated maps, map pins and shared collection tracking
 - Secret Vehicle Hunter with collection tracking and source links
 - Easter Egg Hunter with search, filters and saved discoveries

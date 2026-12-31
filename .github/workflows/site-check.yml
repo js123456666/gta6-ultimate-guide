@@ -26,7 +26,6 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const path = require('node:path');
           const vm = require('node:vm');
 
           const pages = [
@@ -39,39 +38,38 @@ jobs:
           ];
           let failures = 0;
           const fail = (message) => { console.error('FAIL:', message); failures++; };
-          const knownFiles = new Set(fs.readdirSync('.'));
 
           for (const file of pages) {
-            if (!fs.existsSync(file)) { fail(`Missing page: ${file}`); continue; }
+            if (!fs.existsSync(file)) { fail('Missing page: ' + file); continue; }
             const html = fs.readFileSync(file, 'utf8');
-            const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map(m => m[1]);
+            const ids = [...html.matchAll(/\bid=["']([^"']+)["']/gi)].map(m => m[1]);
             const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
-            if (duplicates.length) fail(`${file}: duplicate IDs: ${[...new Set(duplicates)].join(', ')}`);
+            if (duplicates.length) fail(file + ': duplicate IDs: ' + [...new Set(duplicates)].join(', '));
 
             const idSet = new Set(ids);
-            for (const [, href] of html.matchAll(/<a\\b[^>]*href=["']([^"']+)["']/gi)) {
+            for (const [, href] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)) {
               if (/^(https?:|mailto:|tel:|javascript:|data:)/i.test(href)) continue;
               const [relative, hash] = href.split('#');
-              if (relative && /\\.html(?:$|\\?)/i.test(relative)) {
+              if (relative && /\.html(?:$|\?)/i.test(relative)) {
                 const pagePath = relative.split('?')[0];
-                if (!fs.existsSync(pagePath)) fail(`${file}: missing linked page ${pagePath}`);
+                if (!fs.existsSync(pagePath)) fail(file + ': missing linked page ' + pagePath);
               }
               if (!relative && hash && !idSet.has(decodeURIComponent(hash))) {
-                fail(`${file}: missing anchor #${hash}`);
+                fail(file + ': missing anchor #' + hash);
               }
             }
 
-            for (const [, script] of html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)) {
+            for (const [, script] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
               try { new vm.Script(script, { filename: file }); }
-              catch (error) { fail(`${file}: JavaScript syntax: ${error.message}`); }
+              catch (error) { fail(file + ': JavaScript syntax: ' + error.message); }
             }
-            if (!/<title>[^<]+<\\/title>/i.test(html)) fail(`${file}: missing page title`);
+            if (!/<title>[^<]+<\/title>/i.test(html)) fail(file + ': missing page title');
           }
 
           for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml']) {
-            if (!fs.existsSync(file)) fail(`Missing site asset: ${file}`);
+            if (!fs.existsSync(file)) fail('Missing site asset: ' + file);
           }
 
           if (failures) process.exit(1);
-          console.log(`PASS: ${pages.length} pages, internal links, anchors, IDs and inline scripts checked.`);
+          console.log('PASS: ' + pages.length + ' pages, internal links, anchors, IDs and inline scripts checked.');
           NODE

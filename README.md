@@ -9,6 +9,7 @@ https://js123456666.github.io/gta6-ultimate-guide/
 ## Main tools
 
 - Interactive map and legacy topic guide
+- 25-set standalone collection tracker for all 281 reported unique vehicles
 - Searchable rare vehicle database with eighteen vehicle field guides with reference images and annotated maps, map pins and shared collection tracking
 - Secret Vehicle Hunter with collection tracking and source links
 - Easter Egg Hunter with search, filters and saved discoveries

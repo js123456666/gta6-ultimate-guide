@@ -1,22 +1,35 @@
 # GTA 6 Ultimate Guide
 
-Interactive map, rare car spawns, easter eggs, weapons, drug spots, bank guides, and secrets for GTA 6 (Leonida).
+Unofficial, evidence-labelled fan companion for Grand Theft Auto VI.
 
-## Live Site
+## Live site
 
-**https://js123456666.github.io/gta6-ultimate-guide/**
+https://js123456666.github.io/gta6-ultimate-guide/
 
-(Enable GitHub Pages in Settings → Pages → Deploy from branch → main / root if it is not live yet.)
+## Main tools
 
-## Features
+- Interactive map and legacy topic guide
+- Secret Vehicle Hunter with collection tracking and source links
+- Easter Egg Hunter with search, filters and saved discoveries
+- Story tracker covering the published five-chapter, 97-step walkthrough sequence
+- 100% completion tracker with 35 reported checklist requirements
+- Personal guide planner for notes and route planning
 
-- Zoomable interactive map with pins
-- Rare car locations (Randy’s list + more)
-- Easter eggs with how-tos
-- Weapons, drug spots, stealth banks
-- Name welcome + tabs
-- Mobile friendly
+## Progress and privacy
 
-## Topics
+Trackers save progress in the browser on the device being used. No account or server-side profile is required. Use each tracker's export/import controls to move a backup between devices. Clearing browser data may erase saved progress.
 
-`gta6` `guide` `map` `easter-eggs` `cars`
+## Accuracy policy
+
+- Rockstar pages are used for official release/platform information.
+- Walkthrough and completion targets are attributed to independent guide sources.
+- Community-reported easter eggs and vehicle leads are not presented as gameplay-confirmed.
+- Map pins without independently checked screenshots or in-game coordinates must be treated as approximate.
+- This is a fan-made project and is not affiliated with Rockstar Games or Take-Two Interactive.
+
+## Primary references
+
+- Rockstar Games: https://www.rockstargames.com/VI/out-now
+- PowerPyx story walkthrough: https://www.powerpyx.com/gta-6-full-walkthrough-all-missions
+- PowerPyx 100% checklist: https://www.powerpyx.com/gta-6-100-completion-checklist-guide/
+- GTA Series Videos walkthrough: https://www.youtube.com/watch?v=OlNeESSLbvs

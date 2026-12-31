@@ -9,6 +9,7 @@ https://js123456666.github.io/gta6-ultimate-guide/
 ## Main tools
 
 - Interactive map and legacy topic guide
+- Searchable garage and barn code finder with copy buttons and missable warnings
 - SCOOP Container Hunter with all 19 container vehicles, obstacle filters and saved progress
 - Vehicle ownership guide for WAiNK scans, trackers, registration and unique part protection
 - 25-set standalone collection tracker for all 281 reported unique vehicles

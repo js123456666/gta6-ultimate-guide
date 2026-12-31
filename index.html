@@ -530,7 +530,7 @@ nav{display:none}.tabs{position:sticky;top:0;z-index:100;background:#0d121bea;ba
     <a href="#100percent">100%</a>
   </nav>
 
-<div class="tabs">
+<div class="tabs" aria-label="Guide categories">
   <button class="tab-btn active" data-tab="home">Home</button>
   <button class="tab-btn" data-tab="map">Map</button>
   <button class="tab-btn" data-tab="cars">Cars</button>
@@ -1388,7 +1388,7 @@ let scale=1,x=0,y=0,dragging=false,sx=0,sy=0,filter='all';
 const wrap=document.getElementById('mapWrap'),inner=document.getElementById('mapInner'),panel=document.getElementById('infoPanel');
 function upd(){inner.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'}
 function zoom(f,mx=wrap.clientWidth/2,my=wrap.clientHeight/2){const ns=Math.min(5,Math.max(.3,scale*f));x=mx-(mx-x)*ns/scale;y=my-(my-y)*ns/scale;scale=ns;upd()}
-function reset(){scale=Math.min(1,Math.max(.3,(wrap.clientWidth-20)/1300));x=10;y=10;upd()}
+let mapReady=false;function reset(){if(!wrap.clientWidth)return;scale=Math.min(1,Math.max(.3,(wrap.clientWidth-20)/1300));x=10;y=10;mapReady=true;upd()}window.addEventListener('guide-map-open',()=>{if(!mapReady)reset()});
 wrap.addEventListener('wheel',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();zoom(e.deltaY>0?.88:1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 let lastDist=0;
 wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.pin'))return;if(e.pointerType==='touch')return;dragging=true;sx=e.clientX-x;sy=e.clientY-y;wrap.setPointerCapture(e.pointerId)});
@@ -1411,7 +1411,7 @@ const backBtn=document.getElementById('backToTop');window.addEventListener('scro
 
 <script>
 const tabs=[...document.querySelectorAll('.tab-btn')],contents=[...document.querySelectorAll('.tab-content')],searchInput=document.getElementById('search'),results=document.getElementById('hub-results');
-function activate(id,update=true){if(!document.getElementById('tab-'+id))id='home';tabs.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});contents.forEach(c=>c.classList.toggle('active',c.id==='tab-'+id));if(update)history.replaceState(null,'','#'+id);if(id==='map')requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
+function activate(id,update=true){if(!document.getElementById('tab-'+id))id='home';tabs.forEach(b=>{const on=b.dataset.tab===id;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});contents.forEach(c=>c.classList.toggle('active',c.id==='tab-'+id));if(update)history.replaceState(null,'','#'+id);if(id==='map')requestAnimationFrame(()=>window.dispatchEvent(new Event('guide-map-open')))}
 function navigate(id){const target=document.getElementById(id);const parent=target&&target.closest('.tab-content');activate(parent?parent.id.slice(4):id);if(target&&parent)target.scrollIntoView({behavior:'smooth',block:'start'})}
 tabs.forEach(b=>b.onclick=()=>{activate(b.dataset.tab);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{activate(b.dataset.go);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})});

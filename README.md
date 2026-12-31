@@ -9,7 +9,7 @@ https://js123456666.github.io/gta6-ultimate-guide/
 ## Main tools
 
 - Interactive map and legacy topic guide
-- Searchable rare vehicle database with ten detailed vehicle photo guides, map pins and shared collection tracking
+- Searchable rare vehicle database with fourteen vehicle field guides with reference images and annotated maps, map pins and shared collection tracking
 - Secret Vehicle Hunter with collection tracking and source links
 - Easter Egg Hunter with search, filters and saved discoveries
 - Story tracker covering the published five-chapter, 97-step walkthrough sequence

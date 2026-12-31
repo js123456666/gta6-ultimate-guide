@@ -13,8 +13,6 @@ https://js123456666.github.io/gta6-ultimate-guide/
 - SCOOP Container Hunter with all 19 container vehicles, obstacle filters and saved progress
 - Vehicle ownership guide for WAiNK scans, trackers, registration and unique part protection
 - Standout Sets Tracker covering 25 sets and 281 reported vehicles, with progress and backups
-- Garage & Barn Code Finder with reported keypad codes and unlock warnings
-- SCOOP Container Hunter with 19 reported container vehicles, access obstacles and collection tracking
 - Searchable rare vehicle database with eighteen vehicle field guides with reference images and annotated maps, map pins and shared collection tracking
 - Secret Vehicle Hunter with collection tracking and source links
 - Easter Egg Hunter with search, filters and saved discoveries
